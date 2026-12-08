@@ -61,6 +61,11 @@ def main():
         missing("REAPER scripts (" + ", ".join(lost) + "): run setup\\install.ps1.")
     else:
         ok("REAPER scripts")
+    fx = os.path.join(res, "Effects", "Screen reader kit")
+    if all(os.path.exists(os.path.join(fx, f)) for f in ("Noise remover.jsfx", "Voice tone.jsfx")):
+        ok("noise remover and voice tone effects")
+    else:
+        missing("noise remover effects: run install.cmd.")
     startup = os.path.join(scripts, "__startup.lua")
     text = open(startup, encoding="utf-8", errors="replace").read() if os.path.exists(startup) else ""
     if "preview service.lua" in text:
@@ -101,7 +106,7 @@ def main():
     # Claude
     skills = os.path.join(os.environ["USERPROFILE"], ".claude", "skills")
     lost = [s for s in ("edit-video", "start-cleanup", "sound-effects", "title-cards", "add-music", "render-video",
-                        "setup-video-tools") if not os.path.exists(os.path.join(skills, s, "SKILL.md"))]
+                        "setup-video-tools", "voice-sound") if not os.path.exists(os.path.join(skills, s, "SKILL.md"))]
     if lost:
         missing("Claude skills " + ", ".join(lost) + ": run setup\\install.ps1.")
     else:

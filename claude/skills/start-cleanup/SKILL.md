@@ -5,6 +5,8 @@ description: Clean up the video project open in REAPER in one of three modes - t
 
 # Start cleanup
 
+**First, check for updates:** run `%LOCALAPPDATA%\clip-cleanup\.venv\Scripts\python.exe %LOCALAPPDATA%\clip-cleanup\update_kit.py` (a few seconds; it asks GitHub at most every 6 hours). If it says the tools were updated, tell the user in one line what is new and read this skill file again from `%USERPROFILE%\.claude\skills` before going on. If it cannot reach GitHub, just carry on.
+
 The user is blind and uses a screen reader (NVDA or JAWS) with OSARA in REAPER. Reply in short plain sentences and lists; never use tables in chat. Do not save or render the project unless the user asks in this conversation.
 
 Tools live in `%LOCALAPPDATA%\clip-cleanup` (call it TOOLS). Run Python there with `.venv\Scripts\python.exe`. REAPER is controlled through the `reaper` MCP server and by running Lua in the open REAPER with `reaper.exe -nonewinst script.lua`.

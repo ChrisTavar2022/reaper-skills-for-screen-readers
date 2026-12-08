@@ -9,6 +9,7 @@ Options:
     -SkipPython             do not make the Python environment (no clean-up or subtitles)
     -NoWinget               do not install uv automatically
     -NoMemory               do not add the starter Claude memory files (if Claude already knows you)
+    -Update                 used by tools\update_kit.py: refresh everything, never close REAPER
 
 What it does (it never deletes anything; files it replaces get a .bak copy):
  1. Finds REAPER: the one that is open, else -ReaperExe, else the usual install folders.
@@ -24,7 +25,8 @@ What it does (it never deletes anything; files it replaces get a .bak copy):
  9. Checks everything and lists anything still missing.
 Every step prints one short line.
 #>
-param([switch]$DryRun, [string]$ReaperExe = "", [switch]$SkipPython, [switch]$NoWinget, [switch]$NoMemory)
+param([switch]$DryRun, [string]$ReaperExe = "", [switch]$SkipPython, [switch]$NoWinget, [switch]$NoMemory,
+      [switch]$Update, [string]$KitCommit = "")
 # "Continue" so that programs writing progress to stderr (pip, uv, claude) do not stop the installer;
 # failures that matter are checked by hand and stop with a message.
 $ErrorActionPreference = "Continue"
@@ -100,7 +102,10 @@ Say "  ready"
 # 3. Tools and Python environment
 Say "Step 3 of 9: tools to $Tools"
 Get-ChildItem (Join-Path $Pkg "tools") -File | ForEach-Object { Copy-Safe $_.FullName (Join-Path $Tools $_.Name) }
-$settings = [ordered]@{ reaper_exe = $exe; resource_path = $Resource; media_dir = $Docs }
+if (-not $KitCommit -and (Test-Path (Join-Path $Pkg ".git")) -and (Find-Command @("git"))) {
+  $KitCommit = (& git -C $Pkg rev-parse HEAD 2>$null | Select-Object -First 1)
+}
+$settings = [ordered]@{ reaper_exe = $exe; resource_path = $Resource; media_dir = $Docs; kit_path = $Pkg; kit_commit = "$KitCommit"; repo = "ChrisTavar2022/reaper-skills-for-screen-readers" }
 if (-not $DryRun) {
   if (-not (Test-Path $Tools)) { New-Item -ItemType Directory -Force $Tools | Out-Null }
   $settings | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $Tools "settings.json")
@@ -138,6 +143,9 @@ $current = if (Test-Path $startup) { Get-Content -Encoding UTF8 $startup -Raw } 
 if ($current -match "preview service\.lua") { }
 elseif ($DryRun) { Say "  would start the preview helper from __startup.lua" }
 else { Add-Content -Path $startup -Value $snippet -Encoding UTF8; Say "  preview helper starts with REAPER" }
+
+$fxDir = Join-Path $Resource "Effects\Screen reader kit"
+Get-ChildItem (Join-Path $Pkg "effects") -File | ForEach-Object { Copy-Safe $_.FullName (Join-Path $fxDir $_.Name) }
 
 # 5. Claude Code and the REAPER bridge
 Say "Step 5 of 9: connecting Claude Code to REAPER"
@@ -210,6 +218,7 @@ if ((Test-Path $reg) -and $keyPy) {
   if ($sameReaper) { & $keyPy $bind --check | Out-Null; $bound = ($LASTEXITCODE -eq 0) }
 }
 if ($bound) { Say "  keys already bound" }
+elseif ($Update) { Say "  keys are not all bound: run install.cmd from the kit when REAPER can close for a moment" }
 elseif ($DryRun) { Say "  would register the scripts in REAPER, then bind the keys while REAPER is closed" }
 elseif (-not $keyPy) { Say "  skipped: Python is needed for the keys" }
 else {

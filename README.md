@@ -10,7 +10,9 @@ Everything here was built and tested while editing a real 8-minute video, from t
 2. Download this kit, then press Enter on install.cmd. It finds your REAPER, including a portable copy, and sets up everything else, including the keys.
 3. Open REAPER, start Claude Code and say "let's edit a new video".
 
-The full steps are in INSTALL.md.
+The full steps are in INSTALL.md. Every command, key and mode is in docs\Command reference.html, a page with a table of contents and tables that opens in any browser.
+
+The kit keeps itself up to date: before video work, Claude checks GitHub for a new version (at most every 6 hours) and installs it, without closing REAPER.
 
 ## What you can ask Claude to do
 
@@ -19,6 +21,7 @@ The full steps are in INSTALL.md.
   - Balanced: a nice easy cut of silences, ums, hmms and throat clearing. Breaths stay.
   - Natural: few cuts, only long silences, coughs, throat clearing and obvious ums.
   - Say how snappy you want the cuts, from 1 (relaxed) to 5 (super snappy), and whether you want a whoosh added at the big jump cuts automatically. For example: "clean it up balanced, snappiness 4, with a few whooshes".
+- "Remove the background noise": a noise remover that learns the noise by itself, with five sounds: natural, standard, studio (podcast), open theater (stage reverb) and outdoor (wind and traffic). It runs live in REAPER, so nothing is rendered and Ctrl+Z undoes it.
 - "Add a whoosh at every topic change" or "at 0:31.250 insert number 12": sound effects from a numbered library that you can browse on an accessible web page.
 - "Add title cards for each topic": colored cards that slide in at the bottom left with a whoosh in and out. The text has very high contrast for low-vision viewers, and the cards stay clear of your face.
 - "Add this song as background music": the song is timed to the video, sits quietly under your voice, stops when the video ends, and fades out as the picture fades to black.
@@ -45,7 +48,8 @@ To go back to REAPER's and OSARA's standard keys, press Enter on "Turn custom ke
 - INSTALL.md: step by step setup.
 - install.cmd: press Enter on it to install or update.
 - Turn custom keys off.cmd and Turn custom keys on.cmd: switch between the kit's keys and REAPER's standard keys.
-- docs: Setting up REAPER, OSARA and SWS (for anyone new to REAPER).
+- docs: Command reference.html (everything in one page) and Setting up REAPER, OSARA and SWS (for anyone new to REAPER).
+- effects: the Noise remover and Voice tone effects for REAPER.
 - CLAUDE.md: tells Claude Code how to help when it's opened in this folder.
 - setup: install.ps1 (the installer), register_scripts.lua and bind_keys.py (the keys), requirements.txt.
 - tools: the Python and Lua tools Claude runs. Each one explains itself when run with no arguments. check_setup.py lists anything missing.
@@ -53,6 +57,7 @@ To go back to REAPER's and OSARA's standard keys, press Enter on "Turn custom ke
 - claude\skills: Claude Code skills:
   - edit-video: the workflow and rules.
   - start-cleanup, sound-effects, title-cards, add-music and render-video: one for each step.
+  - voice-sound: the noise remover and voice sound modes.
   - setup-video-tools: install, update and repair.
 - claude\memory: starter memory files, so Claude knows from the first conversation that you use a screen reader, where the tools are, and the default video style.
 

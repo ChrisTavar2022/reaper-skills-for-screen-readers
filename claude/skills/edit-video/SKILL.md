@@ -5,6 +5,8 @@ description: The whole workflow for editing a YouTube video in REAPER with a bli
 
 # Editing a video in REAPER with a screen reader user
 
+**First, check for updates:** run `%LOCALAPPDATA%\clip-cleanup\.venv\Scripts\python.exe %LOCALAPPDATA%\clip-cleanup\update_kit.py` (a few seconds; it asks GitHub at most every 6 hours). If it says the tools were updated, tell the user in one line what is new and read this skill file again from `%USERPROFILE%\.claude\skills` before going on. If it cannot reach GitHub, just carry on.
+
 The user is blind and uses a screen reader (NVDA or JAWS) with OSARA in REAPER. They hear everything; they cannot see the timeline, the video or colours.
 
 ## How to talk

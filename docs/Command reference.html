@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command reference - REAPER skills for screen readers</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #111111; --muted: #444444; --line: #767676; --head: #e8eef7; --link: #0645ad; --focus: #b35c00; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121212; --fg: #f2f2f2; --muted: #cfcfcf; --line: #8a8a8a; --head: #1f2a3a; --link: #8ab4ff; --focus: #ffb35c; } }
+  body { background: var(--bg); color: var(--fg); font: 1.05rem/1.6 "Segoe UI", system-ui, sans-serif; max-width: 70rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; }
+  a { color: var(--link); }
+  a:focus, summary:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; z-index: 2; }
+  h1 { font-size: 1.9rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.45rem; margin-top: 2.5rem; border-bottom: 2px solid var(--line); padding-bottom: .2rem; }
+  h3 { font-size: 1.15rem; margin-top: 1.6rem; }
+  p.lead { color: var(--muted); margin-top: 0; }
+  nav ol { columns: 2; column-gap: 2.5rem; }
+  @media (max-width: 40rem) { nav ol { columns: 1; } }
+  table { border-collapse: collapse; width: 100%; margin: .6rem 0 1.2rem; }
+  caption { text-align: left; font-weight: 600; padding: .3rem 0; }
+  th, td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+  thead th { background: var(--head); }
+  tbody th { font-weight: 600; }
+  code, kbd { font-family: Consolas, "Cascadia Mono", monospace; font-size: .95em; }
+  kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 .3em; }
+  .note { border-left: 4px solid var(--line); padding: .3rem .8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the reference</a>
+<header>
+  <h1>Command reference</h1>
+  <p class="lead">Everything you can ask Claude, every key, every mode and every tool in REAPER skills for screen readers. Each table has a caption and column headings, so screen readers announce what each cell is. Press H to move between headings, or T to move between tables.</p>
+</header>
+
+<nav aria-labelledby="toc-heading">
+  <h2 id="toc-heading">Contents</h2>
+  <ol>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#say">What to say to Claude</a>
+      <ol>
+        <li><a href="#say-edit">Editing a video, start to finish</a></li>
+        <li><a href="#say-cleanup">Clean-up</a></li>
+        <li><a href="#say-voice">Noise remover and voice sound</a></li>
+        <li><a href="#say-sfx">Sound effects</a></li>
+        <li><a href="#say-cards">Title cards</a></li>
+        <li><a href="#say-music">Background music</a></li>
+        <li><a href="#say-render">Render and finish</a></li>
+        <li><a href="#say-setup">Setup, updates and repairs</a></li>
+      </ol>
+    </li>
+    <li><a href="#modes">Modes and settings</a>
+      <ol>
+        <li><a href="#modes-cleanup">Clean-up modes</a></li>
+        <li><a href="#modes-snap">Snappiness</a></li>
+        <li><a href="#modes-sounds">Automatic sounds at cuts</a></li>
+        <li><a href="#modes-voice">Voice sound modes</a></li>
+      </ol>
+    </li>
+    <li><a href="#keys">Keys in REAPER</a></li>
+    <li><a href="#files">Files you can press Enter on</a></li>
+    <li><a href="#skills">The Claude skills</a></li>
+    <li><a href="#tools">Tools Claude runs</a></li>
+    <li><a href="#install">Installer options</a></li>
+    <li><a href="#places">Where things are</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+<h2 id="start">1. Getting started</h2>
+<ol>
+  <li>Install REAPER, OSARA, SWS and Claude Code. The guide "Setting up REAPER, OSARA and SWS" in the docs folder walks through each one.</li>
+  <li>In the kit folder, press Enter on <code>install.cmd</code>.</li>
+  <li>Open REAPER, start Claude Code, and say "let's edit a new video".</li>
+</ol>
+<p class="note">Claude never saves, renders or deletes anything unless you ask. Every change is one undo step, so <kbd>Ctrl+Z</kbd> works.</p>
+
+<h2 id="say">2. What to say to Claude</h2>
+<p>You can say these in your own words. The examples show the kind of thing that works.</p>
+
+<h3 id="say-edit">Editing a video, start to finish</h3>
+<table>
+  <caption>Whole-video requests</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Let's edit a new video"</th><td>Claude asks for the recording, opens it in a new project and asks where to save it. The first time, it asks a few questions about your style.</td></tr>
+    <tr><th scope="row">"What's next?"</th><td>Claude says which steps are done and which come next: clean-up, subtitles, sound effects, title cards, music, final check, render.</td></tr>
+    <tr><th scope="row">"Clean it up and add music"</th><td>Several steps in one go, in the right order.</td></tr>
+    <tr><th scope="row">"At 3:32 there's a mistake, cut from 3:32.1 to 3:35"</th><td>A cut by time. Copy the time with <kbd>Ctrl+Alt+Shift+J</kbd> and paste it into your message.</td></tr>
+    <tr><th scope="row">"Check the loudness"</th><td>Measures the whole video: aim for about -14 LUFS, with peaks below -1 dB.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-cleanup">Clean-up</h3>
+<table>
+  <caption>Clean-up requests</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Start cleanup"</th><td>Removes fillers, repeats, pauses, breaths, coughs and throat clearing according to your mode, sets the voice level and makes subtitles.</td></tr>
+    <tr><th scope="row">"Clean it up tight" / "balanced" / "natural"</th><td>Changes the clean-up mode, then cleans. The mode is remembered.</td></tr>
+    <tr><th scope="row">"Make the cuts snappier" / "calmer"</th><td>Moves the snappiness up or down one step.</td></tr>
+    <tr><th scope="row">"Add a few whooshes at the jump cuts"</th><td>Turns on automatic sounds at the biggest cuts (few or many).</td></tr>
+    <tr><th scope="row">"Clean up this clip only"</th><td>Cleans just the selected clip.</td></tr>
+    <tr><th scope="row">"Make the subtitles again"</th><td>New SRT and word times after the edit changed.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-voice">Noise remover and voice sound</h3>
+<table>
+  <caption>Voice sound requests</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Remove the background noise"</th><td>Claude asks which sound you want, then adds the noise remover and voice tone to the voice track.</td></tr>
+    <tr><th scope="row">"Make it sound like a studio"</th><td>Studio mode: as much noise removed as possible, warm, crisp and dry.</td></tr>
+    <tr><th scope="row">"Give it an open theater sound"</th><td>Big stage sound with a light hall reverb.</td></tr>
+    <tr><th scope="row">"I recorded this outside"</th><td>Outdoor mode: wind rumble and traffic removed.</td></tr>
+    <tr><th scope="row">"Remove more noise" / "less noise removal"</th><td>Changes the amount in steps of 6 dB.</td></tr>
+    <tr><th scope="row">"Turn the noise remover off"</th><td>Takes both effects off. The voice chain stays.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-sfx">Sound effects</h3>
+<table>
+  <caption>Sound effect requests</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"At 0:31.250 insert number 12"</th><td>Puts sound number 12 at that time. Numbers come from the Sound effects player page.</td></tr>
+    <tr><th scope="row">"Add a whoosh at every topic change"</th><td>Quick random whooshes just before each new topic.</td></tr>
+    <tr><th scope="row">"Add funny sounds at the jokes"</th><td>Fitting hits, dings, buzzers or record scratches after punchlines.</td></tr>
+    <tr><th scope="row">"Get a starter sound effects library"</th><td>Downloads about 230 free sounds that need no credit.</td></tr>
+    <tr><th scope="row">"Get more sounds like bruh and booms"</th><td>Searches free CC0 sounds and adds them with new numbers.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-cards">Title cards</h3>
+<table>
+  <caption>Title card requests</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Add title cards for each topic"</th><td>Claude lists the topics and the words each card starts on, asks for changes, then adds them.</td></tr>
+    <tr><th scope="row">"Put a green card saying Naughty Dog when I say Naughty Dog"</th><td>One card with that colour, at those words.</td></tr>
+    <tr><th scope="row">"Put the cards at the top"</th><td>Moves the cards to the top left, for when your face is low in the picture.</td></tr>
+    <tr><th scope="row">"Check the cards don't cover my face"</th><td>Claude looks at frames of the video and tells you what it saw.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-music">Background music</h3>
+<table>
+  <caption>Music requests</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Add this song as background music"</th><td>Timed to the video, quiet under your voice, stops at the end, fades out with the picture.</td></tr>
+    <tr><th scope="row">"Music a bit louder" / "quieter"</th><td>Changes the music by 3 dB.</td></tr>
+    <tr><th scope="row">"Swap the song for something calmer"</th><td>Replaces the song from your library.</td></tr>
+    <tr><th scope="row">"Download music for future videos"</th><td>Kevin MacLeod and ccMixter music, with credit lines for the description.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-render">Render and finish</h3>
+<table>
+  <caption>Render requests</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Save and render"</th><td>Final checks, saves, renders an MP4 for YouTube, checks it and copies the subtitles beside it.</td></tr>
+    <tr><th scope="row">"Delete the project"</th><td>Claude lists exactly what would be deleted and asks first. Deleted files cannot be recovered.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-setup">Setup, updates and repairs</h3>
+<table>
+  <caption>Setup requests</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Set me up"</th><td>Runs the installer and explains each step.</td></tr>
+    <tr><th scope="row">"Check my setup"</th><td>Lists anything missing, one line each, with how to fix it.</td></tr>
+    <tr><th scope="row">"Update the video tools"</th><td>Checks GitHub now and updates. This also happens by itself before video work, at most every 6 hours.</td></tr>
+    <tr><th scope="row">"Turn my custom keys off" / "on"</th><td>Switches between the kit's keys and REAPER's standard keys.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="modes">3. Modes and settings</h2>
+
+<h3 id="modes-cleanup">Clean-up modes</h3>
+<table>
+  <caption>The three clean-up modes</caption>
+  <thead><tr><th scope="col">Mode</th><th scope="col">Cuts</th><th scope="col">Keeps</th><th scope="col">Usual snappiness</th><th scope="col">Good for</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Tight</th><td>Every um, uh, hmm, stutter, repeated word, breath, cough and throat clear; every pause cut very short</td><td>Only the words</td><td>5 (0.08 s)</td><td>TikTok, Shorts, Reels</td></tr>
+    <tr><th scope="row">Balanced</th><td>Ums, uhs, hmms, stutters, coughs, throat clearing, long silences</td><td>Breaths and short natural pauses</td><td>3 (0.25 s)</td><td>Most YouTube videos</td></tr>
+    <tr><th scope="row">Natural</th><td>Long silences, coughs, throat clearing, obvious ums and uhs</td><td>Hmms, repeats, breaths, natural rhythm</td><td>1 (0.6 s)</td><td>Stories, tutorials, calm videos</td></tr>
+  </tbody>
+</table>
+
+<h3 id="modes-snap">Snappiness</h3>
+<table>
+  <caption>Snappiness levels: the pause left at every cut</caption>
+  <thead><tr><th scope="col">Level</th><th scope="col">Pause left</th><th scope="col">Feel</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1</th><td>0.6 s</td><td>Relaxed, natural breathing room</td></tr>
+    <tr><th scope="row">2</th><td>0.4 s</td><td>Calm</td></tr>
+    <tr><th scope="row">3</th><td>0.25 s</td><td>Brisk</td></tr>
+    <tr><th scope="row">4</th><td>0.15 s</td><td>Fast-paced</td></tr>
+    <tr><th scope="row">5</th><td>0.08 s</td><td>Super snappy</td></tr>
+  </tbody>
+</table>
+
+<h3 id="modes-sounds">Automatic sounds at cuts</h3>
+<table>
+  <caption>Automatic whooshes at jump cuts</caption>
+  <thead><tr><th scope="col">Setting</th><th scope="col">What it adds</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Off</th><td>Nothing</td></tr>
+    <tr><th scope="row">Few</th><td>A quick whoosh at the biggest jump cuts (where at least 0.8 s was removed), at most one every 20 seconds</td></tr>
+    <tr><th scope="row">Many</th><td>A quick whoosh at most jump cuts (at least 0.5 s removed), at most one every 8 seconds</td></tr>
+  </tbody>
+</table>
+<p>Sounds never land on top of another sound effect, and one <kbd>Ctrl+Z</kbd> removes them all.</p>
+
+<h3 id="modes-voice">Voice sound modes</h3>
+<table>
+  <caption>Voice sound modes for the noise remover</caption>
+  <thead><tr><th scope="col">Mode</th><th scope="col">Noise removed (up to)</th><th scope="col">Sound</th><th scope="col">Good for</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Natural</th><td>10 dB</td><td>Voice left as it is</td><td>Already quiet rooms</td></tr>
+    <tr><th scope="row">Standard</th><td>18 dB</td><td>Slightly clearer and crisper</td><td>Everyday indoor talking</td></tr>
+    <tr><th scope="row">Studio</th><td>30 dB</td><td>Warm, crisp and dry, like a podcast</td><td>Talking-head videos, voice-overs</td></tr>
+    <tr><th scope="row">Open theater</th><td>20 dB</td><td>Warm with a light hall reverb</td><td>Storytelling, dramatic intros</td></tr>
+    <tr><th scope="row">Outdoor</th><td>26 dB</td><td>Wind rumble cut hard, clear speech</td><td>Anything recorded outside</td></tr>
+  </tbody>
+</table>
+
+<h2 id="keys">4. Keys in REAPER</h2>
+<table>
+  <caption>The kit's iMovie-style keys</caption>
+  <thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><kbd>Space</kbd></th><td>Play from the cursor, or stop and leave the cursor where it stopped</td></tr>
+    <tr><th scope="row"><kbd>Left</kbd> and <kbd>Right</kbd> arrows</th><td>Move the cursor 0.05 s and hear a short preview. Hold to scrub, with real reverse sound going back</td></tr>
+    <tr><th scope="row"><kbd>[</kbd> and <kbd>]</kbd></th><td>Mark the start and the end of a section (both spoken)</td></tr>
+    <tr><th scope="row"><kbd>Shift+Space</kbd></th><td>Play the marked section</td></tr>
+    <tr><th scope="row"><kbd>Alt+Delete</kbd></th><td>Hear what the cut would sound like: 1.5 s before and after, without the section</td></tr>
+    <tr><th scope="row"><kbd>Delete</kbd></th><td>Remove the marked section on all tracks and close the gap</td></tr>
+    <tr><th scope="row"><kbd>Alt+Shift+Space</kbd></th><td>Stop and move the cursor to where playback stopped</td></tr>
+    <tr><th scope="row"><kbd>Ctrl+Alt+Shift+J</kbd></th><td>Copy the cursor time (like 3:32.250), to paste into a message to Claude</td></tr>
+  </tbody>
+</table>
+
+<h2 id="files">5. Files you can press Enter on</h2>
+<table>
+  <caption>Files in the kit folder</caption>
+  <thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">install.cmd</th><td>Installs or updates everything. Safe to run again at any time</td></tr>
+    <tr><th scope="row">Turn custom keys off.cmd</th><td>Back to REAPER's and OSARA's own keys (asks you to close REAPER, then reopens it)</td></tr>
+    <tr><th scope="row">Turn custom keys on.cmd</th><td>The kit's keys again</td></tr>
+    <tr><th scope="row">Documents\REAPER\Sound effects player.html</th><td>Browse, search and play every sound effect by number</td></tr>
+  </tbody>
+</table>
+
+<h2 id="skills">6. The Claude skills</h2>
+<table>
+  <caption>Skills and when Claude uses them</caption>
+  <thead><tr><th scope="col">Skill</th><th scope="col">Used when you ask about</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">edit-video</th><td>Editing a video in general, what's next, the order of steps, the rules Claude follows</td></tr>
+    <tr><th scope="row">start-cleanup</th><td>Clean-up, modes, snappiness, sounds at cuts, subtitles</td></tr>
+    <tr><th scope="row">voice-sound</th><td>Noise removal and the voice sound modes</td></tr>
+    <tr><th scope="row">sound-effects</th><td>Sound effects by number, whooshes, jokes, getting more sounds</td></tr>
+    <tr><th scope="row">title-cards</th><td>Coloured cards on the video</td></tr>
+    <tr><th scope="row">add-music</th><td>Background music and the music library</td></tr>
+    <tr><th scope="row">render-video</th><td>Saving, rendering, finishing and deleting projects</td></tr>
+    <tr><th scope="row">setup-video-tools</th><td>Installing, updating, checking and repairing, and the keys on or off</td></tr>
+  </tbody>
+</table>
+<p>Every skill first checks GitHub for a new version of the kit (at most every 6 hours) and updates it if there is one.</p>
+
+<h2 id="tools">7. Tools Claude runs</h2>
+<p>These live in <code>%LOCALAPPDATA%\clip-cleanup</code> and run with its Python (<code>.venv\Scripts\python.exe</code>). Each one explains itself when run with no arguments. You don't need to type them; they're here so you know what Claude is doing.</p>
+<table>
+  <caption>Command-line tools</caption>
+  <thead><tr><th scope="col">Tool</th><th scope="col">Example</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">modes.py</th><td><code>modes.py balanced --snap 4 --sounds few</code></td><td>Shows or changes the clean-up mode</td></tr>
+    <tr><th scope="row">run_cleanup.py</th><td><code>run_cleanup.py selected --mode tight</code></td><td>Cleans one clip</td></tr>
+    <tr><th scope="row">fast_pass.py</th><td><code>fast_pass.py</code></td><td>Whole-video pass: leftover fillers, breaths, coughs, pauses, and the automatic whooshes</td></tr>
+    <tr><th scope="row">find_uncleaned.py</th><td><code>find_uncleaned.py</code></td><td>Lists clips not cleaned yet</td></tr>
+    <tr><th scope="row">make_subtitles.py</th><td><code>make_subtitles.py "video.srt"</code></td><td>Subtitles and word times for the edited video</td></tr>
+    <tr><th scope="row">voice_sound.py</th><td><code>voice_sound.py studio --reduction 24</code></td><td>Noise remover and voice sound</td></tr>
+    <tr><th scope="row">add_sfx.py</th><td><code>add_sfx.py 0:31.250 12</code></td><td>Sound effects by time and number</td></tr>
+    <tr><th scope="row">title_cards.py</th><td><code>title_cards.py cards.json --words video.words.json</code></td><td>Title cards with sounds</td></tr>
+    <tr><th scope="row">add_music.py</th><td><code>add_music.py "song.mp3"</code></td><td>Background music, silent ending, fade to black</td></tr>
+    <tr><th scope="row">render_video.py</th><td><code>render_video.py "Complete" --srt video.srt</code></td><td>MP4 for YouTube</td></tr>
+    <tr><th scope="row">video_frame.py</th><td><code>video_frame.py 3:06 frame.png</code></td><td>A picture of the video at a time, for Claude to check</td></tr>
+    <tr><th scope="row">check_tl.py</th><td><code>check_tl.py</code></td><td>Checks the speech track for gaps and overlaps</td></tr>
+    <tr><th scope="row">check_setup.py</th><td><code>check_setup.py</code></td><td>Checks the whole setup</td></tr>
+    <tr><th scope="row">update_kit.py</th><td><code>update_kit.py --now</code></td><td>Checks GitHub and updates the kit</td></tr>
+    <tr><th scope="row">get_starter_sfx.py</th><td><code>get_starter_sfx.py</code></td><td>Starter sound effects library</td></tr>
+    <tr><th scope="row">get_more_sfx.py</th><td><code>get_more_sfx.py PACK Comedy "bruh:3:3"</code></td><td>More free sounds by search</td></tr>
+    <tr><th scope="row">build_sfx_pages.py</th><td><code>build_sfx_pages.py</code></td><td>Numbers new sounds and rebuilds the player page</td></tr>
+    <tr><th scope="row">get_kevin_macleod.py</th><td><code>get_kevin_macleod.py</code></td><td>Kevin MacLeod music</td></tr>
+    <tr><th scope="row">get_ccmixter.py</th><td><code>get_ccmixter.py</code></td><td>ccMixter instrumentals</td></tr>
+  </tbody>
+</table>
+
+<h2 id="install">8. Installer options</h2>
+<table>
+  <caption>Options for setup\install.ps1</caption>
+  <thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">-DryRun</th><td>Only says what it would do</td></tr>
+    <tr><th scope="row">-ReaperExe "D:\REAPER\reaper.exe"</th><td>Uses this REAPER, for a portable copy that isn't open</td></tr>
+    <tr><th scope="row">-NoMemory</th><td>Doesn't add the starter Claude memory files</td></tr>
+    <tr><th scope="row">-SkipPython</th><td>Skips the speech recognition tools</td></tr>
+    <tr><th scope="row">-NoWinget</th><td>Doesn't install uv automatically</td></tr>
+    <tr><th scope="row">-Update</th><td>Used by the updater: refreshes everything and never closes REAPER</td></tr>
+  </tbody>
+</table>
+
+<h2 id="places">9. Where things are</h2>
+<table>
+  <caption>Folders</caption>
+  <thead><tr><th scope="col">What</th><th scope="col">Where</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Tools</th><td><code>%LOCALAPPDATA%\clip-cleanup</code></td></tr>
+    <tr><th scope="row">REAPER scripts</th><td>REAPER's Scripts folder (<code>%APPDATA%\REAPER\Scripts</code>, or inside a portable copy)</td></tr>
+    <tr><th scope="row">Noise remover and voice tone</th><td>REAPER's <code>Effects\Screen reader kit</code> folder</td></tr>
+    <tr><th scope="row">Claude skills</th><td><code>%USERPROFILE%\.claude\skills</code></td></tr>
+    <tr><th scope="row">Sound effects, music, subtitles</th><td><code>Documents\REAPER</code></td></tr>
+    <tr><th scope="row">Clean-up mode</th><td><code>%LOCALAPPDATA%\clip-cleanup\cleanup_mode.json</code></td></tr>
+  </tbody>
+</table>
+
+<h2 id="trouble">10. Troubleshooting</h2>
+<table>
+  <caption>Problems and fixes</caption>
+  <thead><tr><th scope="col">Problem</th><th scope="col">Fix</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Claude says REAPER did not answer</th><td>A window is open in REAPER, such as a question, an error, the audio device question or the evaluation reminder. Close it with <kbd>Escape</kbd> and ask again</td></tr>
+    <tr><th scope="row">The keys do the old thing</th><td>Run install.cmd again; it rebinds only what is missing</td></tr>
+    <tr><th scope="row">The voice sounds underwater or warbly</th><td>Say "less noise removal", or use natural mode</td></tr>
+    <tr><th scope="row">Clean-up is slow</th><td>No NVIDIA graphics card: it still works, several times slower</td></tr>
+    <tr><th scope="row">Playback suddenly runs fast</th><td>Some OSARA key maps stack the play rate with <kbd>Ctrl+=</kbd>; ask Claude to set the play rate back to 1</td></tr>
+    <tr><th scope="row">Not sure what's wrong</th><td>Say "check my setup"</td></tr>
+  </tbody>
+</table>
+
+</main>
+</body>
+</html>

@@ -8,6 +8,9 @@ settings.json
 registered_scripts.json
 replaced_keys.txt
 cleanup_mode.json
+update_state.json
+kit/
+kit.new/
 items.json
 *.bak
 *.log

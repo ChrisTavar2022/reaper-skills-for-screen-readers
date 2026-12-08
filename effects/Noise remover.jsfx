@@ -1,0 +1,149 @@
+desc:Noise remover (REAPER skills for screen readers)
+//tags: noise reduction denoise voice restoration
+//author: REAPER skills for screen readers contributors
+// Spectral noise remover for speech (decision-directed Wiener filter with minimum tracking).
+// It learns the background noise by itself (hum, hiss, fans, room tone) and keeps learning,
+// so there is nothing to set up: put it first on the voice track.
+// The same gain is used on both channels, so the stereo picture stays the same.
+// Latency is reported to REAPER, so the sound stays in sync with the video.
+
+slider1:18<0,40,1>Noise reduction (dB)
+slider2:1<0.5,2,0.05>Strength
+slider3:3<0.5,12,0.5>Noise learning speed (dB per second)
+slider4:0.9<0,1,0.05>Smoothness (fewer warbles, softer onsets)
+slider5:0<0,1,1{Off,On}>Listen to the removed noise only
+
+in_pin:left input
+in_pin:right input
+out_pin:left output
+out_pin:right output
+
+@init
+// Keep the learned noise between plays: @init only runs when the effect loads.
+ext_noinit = 1;
+N = 2048;
+H = N / 4;
+HALF = N / 2;
+pdc_delay = N;
+pdc_bot_ch = 0;
+pdc_top_ch = 2;
+
+// memory (fft buffers on their own 65536 blocks, as JSFX requires)
+win = 0;
+inL = win + N;
+inR = inL + N;
+outL = inR + N;
+outR = outL + N;
+ps = outR + N;        // smoothed power per bin
+ns = ps + N;          // noise estimate per bin
+gs = ns + N;          // gain of the last frame per bin
+gam = gs + N + N;     // last frame's signal-to-noise ratio per bin
+gf = gs + N;          // gain after smoothing across frequency
+fL = 65536;
+fR = 131072;
+
+i = 0;
+loop(N, win[i] = 0.5 - 0.5 * cos(2 * $pi * i / N); i += 1);
+memset(inL, 0, N); memset(inR, 0, N); memset(outL, 0, N); memset(outR, 0, N);
+memset(ps, 0, N); memset(ns, 0, N); memset(gs, 1, N); memset(gam, 1, N);
+pos = 0;
+hop = 0;
+frames = 0;
+lastpos = -1;
+laststate = 0;
+tiny = 10 ^ (0 - 20);
+silence_level = 10 ^ (0 - 9);   // about -90 dBFS
+olascale = 1 / (1.5 * N);   // Hann in and out at 75% overlap adds up to 1.5; ifft is not normalised
+
+@slider
+gfloor = 10 ^ (-slider1 / 20);
+over = slider2;
+up = 10 ^ (slider3 * H / srate / 10);
+dd = 0.9 + 0.09 * slider4;
+listen = slider5;
+
+@block
+// Playback started or jumped: clear the audio buffers but keep the learned noise.
+jump = play_state != laststate || abs(play_position - lastpos) > 0.25;
+jump ? (
+  memset(inL, 0, N); memset(inR, 0, N); memset(outL, 0, N); memset(outR, 0, N);
+  memset(gs, 1, N); memset(gam, 1, N);
+  pos = 0; hop = 0; warm = 0;
+);
+laststate = play_state;
+lastpos = play_position + samplesblock / srate;
+
+@sample
+o0 = outL[pos]; o1 = outR[pos];
+outL[pos] = 0; outR[pos] = 0;
+inL[pos] = spl0; inR[pos] = spl1;
+spl0 = o0; spl1 = o1;
+pos += 1;
+pos >= N ? pos = 0;
+hop += 1;
+hop >= H ? (
+  hop = 0;
+  // window the last N samples (oldest first, starting at pos)
+  j = 0;
+  energy = 0;
+  loop(N,
+    k = pos + j; k >= N ? k -= N;
+    energy += sqr(inL[k]) + sqr(inR[k]);
+    fL[2 * j] = inL[k] * win[j]; fL[2 * j + 1] = 0;
+    fR[2 * j] = inR[k] * win[j]; fR[2 * j + 1] = 0;
+    j += 1;
+  );
+  fft(fL, N); fft_permute(fL, N);
+  fft(fR, N); fft_permute(fR, N);
+  // digital silence (gaps between clips, the start of a file) teaches nothing about the noise
+  silent = energy < N * silence_level;
+  silent ? 0 : (frames += 1; warm += 1);
+  // power, noise estimate and gain per bin
+  k = 0;
+  loop(HALF + 1,
+    p = (sqr(fL[2 * k]) + sqr(fL[2 * k + 1]) + sqr(fR[2 * k]) + sqr(fR[2 * k + 1])) * 0.5 + tiny;
+    // the first frames after a start only fill the buffer; nothing is learned from them
+    warm < 4 ? ps[k] = p : ps[k] = 0.9 * ps[k] + 0.1 * p;
+    // never learned yet: start high (no reduction) and fall quickly to the real noise in the
+    // first pause, so a start in the middle of a sentence does not treat the voice as noise
+    silent ? 0 : frames == 4 ? ns[k] = ps[k] * 100 : frames > 4 && warm >= 4 ? (
+      ps[k] < ns[k] ? ns[k] = 0.8 * ns[k] + 0.2 * ps[k] : ns[k] *= up;
+    );
+    // signal-to-noise now, and the decision-directed estimate of the clean speech's share
+    g = p / (ns[k] * over + tiny);
+    pr = dd * sqr(gs[k]) * gam[k] + (1 - dd) * max(g - 1, 0);
+    gam[k] = g;
+    g = pr / (1 + pr);
+    g < gfloor ? g = gfloor;
+    gs[k] = g;
+    k += 1;
+  );
+  // smooth across neighbouring bins (fewer "musical" chirps)
+  k = 0;
+  loop(HALF + 1,
+    a = k > 0 ? gs[k - 1] : gs[k];
+    b = k < HALF ? gs[k + 1] : gs[k];
+    gf[k] = (a + 2 * gs[k] + b) * 0.25;
+    listen ? gf[k] = 1 - gf[k];
+    slider1 == 0 ? (gf[k] = (listen ? 0 : 1));
+    k += 1;
+  );
+  // apply to both halves of the spectrum
+  k = 0;
+  loop(N,
+    m = k <= HALF ? k : N - k;
+    fL[2 * k] *= gf[m]; fL[2 * k + 1] *= gf[m];
+    fR[2 * k] *= gf[m]; fR[2 * k + 1] *= gf[m];
+    k += 1;
+  );
+  fft_ipermute(fL, N); ifft(fL, N);
+  fft_ipermute(fR, N); ifft(fR, N);
+  // overlap-add into the output, N samples ahead
+  j = 0;
+  loop(N,
+    k = pos + j; k >= N ? k -= N;
+    outL[k] += fL[2 * j] * win[j] * olascale;
+    outR[k] += fR[2 * j] * win[j] * olascale;
+    j += 1;
+  );
+);

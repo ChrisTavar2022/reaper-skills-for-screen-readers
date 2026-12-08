@@ -1,0 +1,97 @@
+desc:Voice tone (REAPER skills for screen readers)
+//tags: equalizer voice presence air reverb
+//author: REAPER skills for screen readers contributors
+// Shapes a voice after the noise remover: low cut, warmth, less mud, presence (clarity),
+// air (crispness) and an optional room or stage reverb. Set by voice_sound.py modes.
+
+slider1:80<0,300,5>Low cut (Hz, 0 = off)
+slider2:0<-6,6,0.5>Warmth at 150 Hz (dB)
+slider3:0<-8,4,0.5>Mud at 300 Hz (dB)
+slider4:0<-6,8,0.5>Presence at 4.5 kHz (dB)
+slider5:0<-6,8,0.5>Air at 11 kHz (dB)
+slider6:0<0,40,1>Reverb amount (%)
+slider7:0.75<0.5,0.92,0.01>Reverb size
+
+in_pin:left input
+in_pin:right input
+out_pin:left output
+out_pin:right output
+
+@init
+// biquad helpers (RBJ audio EQ cookbook); each filter keeps its own state for 2 channels
+function bq_set(b0_, b1_, b2_, a0_, a1_, a2_) (
+  this.b0 = b0_ / a0_; this.b1 = b1_ / a0_; this.b2 = b2_ / a0_;
+  this.a1 = a1_ / a0_; this.a2 = a2_ / a0_;
+);
+function bq_flat() ( this.b0 = 1; this.b1 = 0; this.b2 = 0; this.a1 = 0; this.a2 = 0; );
+function hp(f) local(w, c, s, al) (
+  w = 2 * $pi * f / srate; c = cos(w); s = sin(w); al = s / (2 * 0.7071);
+  this.bq_set((1 + c) / 2, -(1 + c), (1 + c) / 2, 1 + al, -2 * c, 1 - al);
+);
+function peak(f, db, q) local(w, c, s, al, A) (
+  A = 10 ^ (db / 40); w = 2 * $pi * f / srate; c = cos(w); s = sin(w); al = s / (2 * q);
+  this.bq_set(1 + al * A, -2 * c, 1 - al * A, 1 + al / A, -2 * c, 1 - al / A);
+);
+function shelf(f, db, high) local(w, c, s, A, al, sq) (
+  A = 10 ^ (db / 40); w = 2 * $pi * f / srate; c = cos(w); s = sin(w);
+  al = s / 2 * sqrt(2); sq = 2 * sqrt(A) * al;
+  high ? this.bq_set(A * ((A + 1) + (A - 1) * c + sq), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - sq),
+                     (A + 1) - (A - 1) * c + sq, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - sq)
+       : this.bq_set(A * ((A + 1) - (A - 1) * c + sq), 2 * A * ((A - 1) - (A + 1) * c), A * ((A + 1) - (A - 1) * c - sq),
+                     (A + 1) + (A - 1) * c + sq, -2 * ((A - 1) + (A + 1) * c), (A + 1) + (A - 1) * c - sq);
+);
+function run(x) local(y) (
+  y = this.b0 * x + this.z1;
+  this.z1 = this.b1 * x - this.a1 * y + this.z2;
+  this.z2 = this.b2 * x - this.a2 * y;
+  y;
+);
+
+// small Freeverb-style reverb: 4 combs and 2 allpasses per channel
+sc = srate / 44100;
+cl1 = floor(1116 * sc); cl2 = floor(1277 * sc); cl3 = floor(1422 * sc); cl4 = floor(1557 * sc);
+al1 = floor(556 * sc); al2 = floor(341 * sc); sp = floor(23 * sc);
+mem = 0;
+function buf(len) local(b) ( b = mem; mem += len + 64; memset(b, 0, len + 64); b; );
+cL1 = buf(cl1); cL2 = buf(cl2); cL3 = buf(cl3); cL4 = buf(cl4);
+cR1 = buf(cl1 + sp); cR2 = buf(cl2 + sp); cR3 = buf(cl3 + sp); cR4 = buf(cl4 + sp);
+aL1 = buf(al1); aL2 = buf(al2); aR1 = buf(al1 + sp); aR2 = buf(al2 + sp);
+function comb(b, len, x, fb, damp) local(y) (
+  y = b[this.i];
+  this.f = y * (1 - damp) + this.f * damp;
+  b[this.i] = x + this.f * fb;
+  this.i += 1; this.i >= len ? this.i = 0;
+  y;
+);
+function ap(b, len, x) local(y, o) (
+  o = b[this.i];
+  y = -x + o;
+  b[this.i] = x + o * 0.5;
+  this.i += 1; this.i >= len ? this.i = 0;
+  y;
+);
+
+@slider
+slider1 > 0 ? (fhL.hp(slider1); fhR.hp(slider1)) : (fhL.bq_flat(); fhR.bq_flat());
+fwL.shelf(150, slider2, 0); fwR.shelf(150, slider2, 0);
+fmL.peak(300, slider3, 1.0); fmR.peak(300, slider3, 1.0);
+fpL.peak(4500, slider4, 0.9); fpR.peak(4500, slider4, 0.9);
+faL.shelf(11000, slider5, 1); faR.shelf(11000, slider5, 1);
+wet = slider6 / 100;
+fb = slider7;
+damp = 0.35;
+
+@sample
+l = faL.run(fpL.run(fmL.run(fwL.run(fhL.run(spl0)))));
+r = faR.run(fpR.run(fmR.run(fwR.run(fhR.run(spl1)))));
+wet > 0 ? (
+  x = (l + r) * 0.03;
+  rl = k1.comb(cL1, cl1, x, fb, damp) + k2.comb(cL2, cl2, x, fb, damp) + k3.comb(cL3, cl3, x, fb, damp) + k4.comb(cL4, cl4, x, fb, damp);
+  rr = k5.comb(cR1, cl1 + sp, x, fb, damp) + k6.comb(cR2, cl2 + sp, x, fb, damp) + k7.comb(cR3, cl3 + sp, x, fb, damp) + k8.comb(cR4, cl4 + sp, x, fb, damp);
+  rl = p1.ap(aL1, al1, rl); rl = p2.ap(aL2, al2, rl);
+  rr = p3.ap(aR1, al1 + sp, rr); rr = p4.ap(aR2, al2 + sp, rr);
+  l += rl * wet * 3;
+  r += rr * wet * 3;
+);
+spl0 = l;
+spl1 = r;
