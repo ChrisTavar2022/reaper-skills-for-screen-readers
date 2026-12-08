@@ -96,8 +96,8 @@ def plan(name):
     if f["cleanup"]:
         steps = [f"Clean-up: {f['cleanup']} mode, snappiness {f['snap']}, sounds at cuts {f['sounds']}  (start-cleanup skill)"]
     else:
-        steps = ["No clean-up and no cuts: music is never cut. Only trim silence before the first note and after "
-                 "the last one, with a short fade in and a 2-3 s fade out"]
+        steps = ["No clean-up and no cuts: music is never cut. Trim the silence before the first note and after the "
+                 "last one, with a short fade in and a 2.5 s fade out  (music_finish.py, then music_finish.py --apply)"]
     if name == "gameplay":
         steps.append("Voice sound: none by default, because the noise remover would also treat game sound as noise. "
                      "If the voice is on its own track (for example OBS with separate tracks), offer voice_sound.py standard on that track")

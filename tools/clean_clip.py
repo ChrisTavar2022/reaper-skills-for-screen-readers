@@ -304,9 +304,9 @@ def main():
                 counts[r] = counts.get(r, 0) + 1
         removed = sum(e - s for s, e, _ in cuts)
         gain = 0.0 if lufs is None else max(-20.0, min(20.0, CHAIN_INPUT_LUFS - lufs))
-        names = [("filler", "filler words"), ("repeat", "repeated words"), ("breath", "breaths"), ("pause", "long pauses")]
-        parts = [f"{counts[k]} {label}" for k, label in names if counts.get(k)]
-        summary = (f"{MODE['label']} mode. Removed {', '.join(parts) if parts else 'nothing'}: {removed:.1f} seconds in {len(cuts)} cuts. "
+        names = [("filler", "filler word"), ("repeat", "repeated word"), ("breath", "breath"), ("pause", "long pause")]
+        parts = [f"{counts[k]} {label}{'' if counts[k] == 1 else 's'}" for k, label in names if counts.get(k)]
+        summary = (f"{MODE['label']} mode. Removed {', '.join(parts) if parts else 'nothing'}: {removed:.1f} seconds in {len(cuts)} cut{'' if len(cuts) == 1 else 's'}. "
                    f"Clip was {'unknown' if lufs is None else f'{lufs:.1f}'} LUFS, volume changed by {gain:+.1f} dB. "
                    f"Took {time.time() - t0:.0f} seconds.")
         with open(os.path.join(work, "cuts.json"), "w", encoding="utf-8") as f:

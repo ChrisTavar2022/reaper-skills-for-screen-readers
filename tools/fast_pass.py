@@ -541,7 +541,7 @@ def main():
             break
     sounds = "" if plan_only or hums_only else add_cut_sounds(timeline_joins(), settings) + ". "
     summary = (f"{settings['label']} mode, snappiness {settings['snap']} of 5. "
-               f"Whole-video pass: {totals['breaths']} breaths, {totals['noises']} throat clears or coughs and {totals['fillers']} ums or uhs removed, pauses "
+               f"Whole-video pass: {totals['breaths']} breaths, {totals['noises']} throat clears or coughs and {totals['fillers']} ums or uhs removed, "
                f"{pause_note(settings, keep)}; {totals['cuts']} cuts in {rnd} rounds removing {totals['seconds']:.1f} s. "
                f"Length {start_len:.1f} -> {start_len - totals['seconds']:.1f} s. {sounds}Took {time.time() - t0:.0f} s. "
                f"Undo: Ctrl+Z once per round" + (", and once for the whooshes." if "whooshes added" in sounds and not sounds.startswith("0 ") else "."))
