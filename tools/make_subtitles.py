@@ -152,6 +152,10 @@ def main():
     words_out = os.path.splitext(out)[0] + ".words.json"
     json.dump([[w["word"].strip().lower().strip(".,!?\"'"), round(w["start"], 3), round(w["end"], 3)]
                for w in words], open(words_out, "w", encoding="utf-8"))
+    if not words:
+        print(f"No speech found on track {track + 1} ({total:.0f} s). If you do talk in this video, the sound on that"
+              " track may be mostly game or music: record your microphone on its own track (in OBS, a second audio"
+              " track) and put it on its own REAPER track, or name the track Voiceover so the tools use it.")
     print(f"{len(cues)} captions written to {out}")
     print(f"word times (for title cards and sound effects) written to {words_out}")
 
