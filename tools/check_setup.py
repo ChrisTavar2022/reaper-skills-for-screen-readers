@@ -93,7 +93,8 @@ def main():
             missing("keys are not bound: run setup\\install.ps1 again; it closes and reopens REAPER for you if needed.")
 
     # Python packages
-    for mod, why in (("faster_whisper", "speech recognition"), ("numpy", "audio"), ("imageio_ffmpeg", "video and audio files")):
+    for mod, why in (("faster_whisper", "speech recognition"), ("numpy", "audio"), ("imageio_ffmpeg", "video and audio files"),
+                     ("cv2", "face finding and the picture check"), ("PIL", "thumbnails")):
         if importlib.util.find_spec(mod):
             ok(f"Python package {mod} ({why})")
         else:
@@ -106,7 +107,7 @@ def main():
     # Claude
     skills = os.path.join(os.environ["USERPROFILE"], ".claude", "skills")
     lost = [s for s in ("edit-video", "start-cleanup", "sound-effects", "title-cards", "add-music", "render-video",
-                        "setup-video-tools", "voice-sound", "voiceover") if not os.path.exists(os.path.join(skills, s, "SKILL.md"))]
+                        "setup-video-tools", "voice-sound", "voiceover", "video-extras") if not os.path.exists(os.path.join(skills, s, "SKILL.md"))]
     if lost:
         missing("Claude skills " + ", ".join(lost) + ": run setup\\install.ps1.")
     else:

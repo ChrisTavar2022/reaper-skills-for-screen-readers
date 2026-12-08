@@ -4,6 +4,8 @@ Usage:
     python vertical.py                       say whether the video is vertical now
     python vertical.py on [--focus 0.5]      crop to 9:16; --focus is where to look, from 0 (left edge)
                                              to 1 (right edge); 0.5 is the middle
+    python vertical.py on --follow           find the face every second and follow it (reframes when you move
+                                             and stay; a gentle cut, not a wobble)
     python vertical.py on --focus 0.5 --at 1:30=0.8 --at 2:10=0.3
                                              change where it looks at those times (a sudden reframe)
     python vertical.py split --cam 0.75,0.72,0.25,0.28 [--focus 0.5]
@@ -20,6 +22,7 @@ title cards and captions, so those are drawn on the vertical frame. One undo ste
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np  # noqa: E402
 import paths  # noqa: E402
 import video_fx  # noqa: E402
 
@@ -60,6 +63,34 @@ write_result(n .. "|" .. kind)
 '''
 
 
+def follow_face(step=1.0, move=0.12, hold=2.0):
+    """Where the face is across the video: (first focus, [(time, focus) reframes], share of frames with a face).
+    A reframe happens only when the face moves more than `move` of the width and stays there `hold` seconds."""
+    import frames
+    pts = []
+    pics = frames.sample(step=step, width=640)
+    for t, fr in pics:
+        f = frames.faces(fr)
+        if f:
+            x, y, w, h = f[0]
+            pts.append((t, (x + w / 2) / fr.shape[1]))
+    total = len(pics) or 1
+    if not pts:
+        return 0.5, [], 0.0
+    xs = np.array([p[1] for p in pts])
+    smooth = [float(np.median(xs[max(0, k - 2):k + 3])) for k in range(len(xs))]
+    first, cur, changes = smooth[0], smooth[0], []
+    k = 0
+    while k < len(pts):
+        if abs(smooth[k] - cur) > move:
+            stay = [s for (t, _), s in zip(pts[k:], smooth[k:]) if t - pts[k][0] <= hold]
+            if len(stay) >= 2 and all(abs(s - smooth[k]) < move for s in stay):
+                cur = float(np.median(stay))
+                changes.append((pts[k][0], cur))
+        k += 1
+    return first, changes, min(1.0, len(pts) / total)
+
+
 def speech_span():
     import make_subtitles as ms
     items = [i for i in ms.dump_items()["items"] if not i["mute"] and os.path.exists(i["file"])]
@@ -90,6 +121,11 @@ def main():
         if a == "--at":
             t, f = args[i + 1].split("=")
             changes.append((paths.parse_time(t), float(f)))
+    if "--follow" in args and mode == "on":
+        focus, changes, found = follow_face()
+        print(f"Face found in {found:.0%} of the video; "
+              + (f"{len(changes)} reframe{'s' if len(changes) != 1 else ''} where you move." if found else
+                 "no face found, so the crop stays in the middle."))
     chunks, track = [], 0
     if mode != "off":
         start, end, track = speech_span()

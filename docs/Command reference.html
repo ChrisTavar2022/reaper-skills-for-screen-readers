@@ -56,7 +56,11 @@
         <li><a href="#say-music">Background music</a></li>
         <li><a href="#say-voiceover">Voiceover: talking over footage</a></li>
         <li><a href="#say-songs">Music recordings</a></li>
+        <li><a href="#say-speed">Slow motion, freeze frames and replays</a></li>
+        <li><a href="#say-words">Editing by what you said</a></li>
         <li><a href="#say-check">Checking the picture</a></li>
+        <li><a href="#say-shorts">Shorts from a long video</a></li>
+        <li><a href="#say-publish">Chapters, description, thumbnail and MP3</a></li>
         <li><a href="#say-prefs">Your preferences</a></li>
         <li><a href="#say-render">Render and finish</a></li>
         <li><a href="#say-setup">Setup, updates and repairs</a></li>
@@ -116,11 +120,18 @@
     <tr><th scope="row">Put words on the video</th><td>"Put captions on the video"</td><td><a href="#say-captions">Captions</a></td></tr>
     <tr><th scope="row">Hide jump cuts</th><td>"Add punch-ins at the cuts"</td><td><a href="#say-zooms">Zooms</a></td></tr>
     <tr><th scope="row">Make a Short, TikTok or Reel</th><td>"Make it vertical for Shorts"</td><td><a href="#say-captions">Vertical video</a></td></tr>
+    <tr><th scope="row">Turn the best part of a long video into a Short</th><td>"Make a Short from this"</td><td><a href="#say-shorts">Shorts</a></td></tr>
+    <tr><th scope="row">Slow down a great moment</th><td>"Slow down 1:20 to 1:25" or "replay that in slow motion"</td><td><a href="#say-speed">Slow motion</a></td></tr>
+    <tr><th scope="row">Cut a part by what I said</th><td>"Cut from where I say anyway to where I say so yeah"</td><td><a href="#say-words">Editing by what you said</a></td></tr>
     <tr><th scope="row">Add background music</th><td>"Add this song as background music"</td><td><a href="#say-music">Background music</a></td></tr>
     <tr><th scope="row">Talk over footage (sports, jiu-jitsu, a vlog)</th><td>"I want to do a voiceover"</td><td><a href="#say-voiceover">Voiceover</a></td></tr>
     <tr><th scope="row">Finish a song I recorded</th><td>"Trim and fade my song"</td><td><a href="#say-songs">Music recordings</a></td></tr>
     <tr><th scope="row">Know what is on screen</th><td>"What's on screen at 2:30?"</td><td><a href="#say-check">Checking the picture</a></td></tr>
+    <tr><th scope="row">Find dark, blurry or empty parts</th><td>"Check the picture"</td><td><a href="#say-check">Checking the picture</a></td></tr>
     <tr><th scope="row">Make the finished MP4</th><td>"Save and render"</td><td><a href="#say-render">Render and finish</a></td></tr>
+    <tr><th scope="row">Get chapters and a description for YouTube</th><td>"Make chapters and a description"</td><td><a href="#say-publish">Chapters and description</a></td></tr>
+    <tr><th scope="row">Make a thumbnail</th><td>"Make a thumbnail"</td><td><a href="#say-publish">Thumbnail</a></td></tr>
+    <tr><th scope="row">Get the sound only, for a podcast</th><td>"Export the audio as an MP3"</td><td><a href="#say-publish">MP3</a></td></tr>
     <tr><th scope="row">Get the newest version of the kit</th><td>"Update the video tools"</td><td><a href="#say-setup">Setup and updates</a></td></tr>
     <tr><th scope="row">Use REAPER's normal keys again</th><td>"Turn my custom keys off"</td><td><a href="#say-setup">Setup and updates</a></td></tr>
     <tr><th scope="row">Fix something that stopped working</th><td>"Check my setup"</td><td><a href="#trouble">Troubleshooting</a></td></tr>
@@ -288,6 +299,34 @@
   </tbody>
 </table>
 
+<h3 id="say-speed">Slow motion, freeze frames and replays</h3>
+<table>
+  <caption>Speed requests</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Slow down 1:20 to 1:25"</th><td>That moment plays at half speed, with the voice pitch kept. Say "quarter speed" for slower. Everything after it moves later.</td></tr>
+    <tr><th scope="row">"Slow it down and mute it"</th><td>The same, silent, for under a voiceover.</td></tr>
+    <tr><th scope="row">"Freeze on 2:10 for 3 seconds"</th><td>The picture holds still there, silent, then carries on.</td></tr>
+    <tr><th scope="row">"Replay 1:20 to 1:25 in slow motion"</th><td>Right after the moment, it plays again slowed down, silent unless you ask for its sound. Claude offers a whoosh before it.</td></tr>
+    <tr><th scope="row">"Speed up 3:00 to 3:40"</th><td>A slow part plays twice as fast, and the video gets shorter.</td></tr>
+    <tr><th scope="row">When to do it</th><td>After the clean-up and before sound effects, cards, music or a voiceover, because it changes the length.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-words">Editing by what you said</h3>
+<table>
+  <caption>Requests to edit by words</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Read me what I say between 2:00 and 4:00"</th><td>The transcript in short lines, each with its start time.</td></tr>
+    <tr><th scope="row">"Where did I say glasses?"</th><td>Every place you said it, with the words around it.</td></tr>
+    <tr><th scope="row">"Cut the part about the weather"</th><td>Claude reads the transcript, finds that part, and tells you exactly which words and how long before cutting.</td></tr>
+    <tr><th scope="row">"Cut from where I say anyway to where I say so yeah"</th><td>Cuts from the first phrase to the end of the second. If a phrase is said twice, Claude asks which one.</td></tr>
+    <tr><th scope="row">How the cut sounds</th><td>The edges are moved into the real silence around the words, so the words before and after stay whole. One undo step.</td></tr>
+    <tr><th scope="row">In a voiceover project</th><td>Only your voice is silenced there; the footage never moves.</td></tr>
+  </tbody>
+</table>
+
 <h3 id="say-check">Checking the picture</h3>
 <table>
   <caption>Requests about what is on screen</caption>
@@ -297,6 +336,33 @@
     <tr><th scope="row">"Am I in the frame?" / "Is it too dark?"</th><td>Claude looks at frames and tells you what it sees.</td></tr>
     <tr><th scope="row">"Do the captions cover my face?"</th><td>Checks frames where captions and cards are showing.</td></tr>
     <tr><th scope="row">"Where is my facecam?"</th><td>Finds it in a frame, for the vertical gameplay layout.</td></tr>
+    <tr><th scope="row">"Check the picture"</th><td>Looks at every second of the edited video and lists, with times: too dark, washed out, blurry, the camera covered, or your face out of the frame. About a minute for a 10-minute video.</td></tr>
+    <tr><th scope="row">"Make it vertical and follow my face"</th><td>Finds your face every second and moves the 9:16 crop with you when you move.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-shorts">Shorts from a long video</h3>
+<table>
+  <caption>Requests for Shorts</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Make a Short from this"</th><td>Claude finds stretches of 30 to 60 seconds that start and end at a pause, reads what you say in each, and suggests the best 2 or 3 with their times and first words.</td></tr>
+    <tr><th scope="row">"Use the second one"</th><td>Opens a new project tab with only that part, starting at 0:00. Your long video is not changed.</td></tr>
+    <tr><th scope="row">"Finish the Short"</th><td>Captions with the spoken word lit up, a vertical crop that follows your face, then render. Claude asks where to save the new tab.</td></tr>
+    <tr><th scope="row">"Make it 20 to 40 seconds"</th><td>Looks for shorter or longer stretches.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-publish">Chapters, description, thumbnail and MP3</h3>
+<table>
+  <caption>Requests for publishing</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Make chapters and a description"</th><td>YouTube chapters from your title cards (first at 0:00, at least three, each 10 seconds or more), plus the credit lines for your music, saved as a text file next to the video and read to you.</td></tr>
+    <tr><th scope="row">"Chapters at 0:00 Intro, 1:12 Gear, 3:40 Tips"</th><td>Uses your own chapter times and names.</td></tr>
+    <tr><th scope="row">"Make a thumbnail"</th><td>Claude finds the frames where your face is clearest, describes them, then puts your words on the one you pick: very bold, outlined, away from your face, 1280 by 720.</td></tr>
+    <tr><th scope="row">"Make the thumbnail text green" / "put it at the bottom"</th><td>Changes the colour or place. Colours: yellow, white, green, cyan, pink, orange, red.</td></tr>
+    <tr><th scope="row">"Export the audio as an MP3"</th><td>The sound of the whole project as an MP3 (or a WAV if you ask), with its length and loudness. Podcasts aim for about -16 LUFS.</td></tr>
   </tbody>
 </table>
 
@@ -463,6 +529,7 @@
     <tr><th scope="row">add-music</th><td>Background music and the music library</td></tr>
     <tr><th scope="row">render-video</th><td>Saving, rendering, finishing and deleting projects</td></tr>
     <tr><th scope="row">voiceover</th><td>Talking over footage: recording, cleaning the voice without cutting the footage, ducking</td></tr>
+    <tr><th scope="row">video-extras</th><td>Slow motion, freeze frames and replays, editing by what you said, the picture check, Shorts from a long video, chapters and description, MP3, thumbnails</td></tr>
     <tr><th scope="row">setup-video-tools</th><td>Installing, updating, checking and repairing, and the keys on or off</td></tr>
   </tbody>
 </table>
@@ -478,7 +545,7 @@
     <tr><th scope="row">zooms.py</th><td><code>zooms.py pop --amount 1.2</code></td><td>Punch-ins, gliding zooms or slow push-ins at the cuts</td></tr>
     <tr><th scope="row">voiceover.py</th><td><code>voiceover.py duck --amount 15</code></td><td>Voiceover track setup, voice-only clean-up and ducking</td></tr>
     <tr><th scope="row">captions.py</th><td><code>captions.py video.words.json --style pop</code></td><td>Captions on the picture with the spoken word lit up</td></tr>
-    <tr><th scope="row">vertical.py</th><td><code>vertical.py split --cam 0.75,0.72,0.25,0.28</code></td><td>9:16 crop for Shorts, or the facecam-on-top gameplay layout</td></tr>
+    <tr><th scope="row">vertical.py</th><td><code>vertical.py on --follow</code></td><td>9:16 crop for Shorts that follows your face, or the facecam-on-top gameplay layout</td></tr>
     <tr><th scope="row">modes.py</th><td><code>modes.py balanced --snap 4 --sounds few</code></td><td>Shows or changes the clean-up mode</td></tr>
     <tr><th scope="row">run_cleanup.py</th><td><code>run_cleanup.py selected --mode tight</code></td><td>Cleans one clip</td></tr>
     <tr><th scope="row">fast_pass.py</th><td><code>fast_pass.py</code></td><td>Whole-video pass: leftover fillers, breaths, coughs, pauses, and the automatic whooshes</td></tr>
@@ -491,6 +558,14 @@
     <tr><th scope="row">add_music.py</th><td><code>add_music.py "song.mp3"</code></td><td>Background music, silent ending, fade to black</td></tr>
     <tr><th scope="row">render_video.py</th><td><code>render_video.py "Complete" --srt video.srt</code></td><td>MP4 for YouTube</td></tr>
     <tr><th scope="row">video_frame.py</th><td><code>video_frame.py 3:06 frame.png</code></td><td>A picture of the video at a time, for Claude to check</td></tr>
+    <tr><th scope="row">speed.py</th><td><code>speed.py replay 1:20 1:25 --rate 0.5</code></td><td>Slow motion, freeze frames, slow-motion replays and speed-ups</td></tr>
+    <tr><th scope="row">edit_by_words.py</th><td><code>edit_by_words.py video.words.json cut --from "anyway" --to "so yeah" --dry</code></td><td>Reads, searches and cuts by the words you said</td></tr>
+    <tr><th scope="row">picture_check.py</th><td><code>picture_check.py</code></td><td>Looks through the whole video for dark, blurry, covered or empty-frame parts</td></tr>
+    <tr><th scope="row">shorts.py</th><td><code>shorts.py candidates video.words.json</code></td><td>Finds Short-length stretches and copies one into a new tab</td></tr>
+    <tr><th scope="row">chapters.py</th><td><code>chapters.py --out "Complete"</code></td><td>YouTube chapters and a description with music credits</td></tr>
+    <tr><th scope="row">export_audio.py</th><td><code>export_audio.py "Complete" --kbps 128</code></td><td>The sound only, as MP3 or WAV</td></tr>
+    <tr><th scope="row">thumbnail.py</th><td><code>thumbnail.py make 2:31 "I TRIED IT" thumb.jpg</code></td><td>Finds good frames and makes a thumbnail with big text</td></tr>
+    <tr><th scope="row">frames.py</th><td><code>frames.py 1:00 frame.png</code></td><td>Reads pictures from the video files and finds faces (used by the tools above)</td></tr>
     <tr><th scope="row">check_tl.py</th><td><code>check_tl.py</code></td><td>Checks the speech track for gaps and overlaps</td></tr>
     <tr><th scope="row">check_setup.py</th><td><code>check_setup.py</code></td><td>Checks the whole setup</td></tr>
     <tr><th scope="row">update_kit.py</th><td><code>update_kit.py --now</code></td><td>Checks GitHub and updates the kit</td></tr>

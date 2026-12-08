@@ -3,6 +3,9 @@ faster-whisper==1.2.1
 numpy
 imageio-ffmpeg
 lupa
+# pictures: face finding, picture check and thumbnails
+opencv-python-headless<5
+pillow
 # NVIDIA GPU speed-up (optional; without a GPU the tools fall back to the CPU, which is slower)
 nvidia-cublas-cu12
 nvidia-cudnn-cu12

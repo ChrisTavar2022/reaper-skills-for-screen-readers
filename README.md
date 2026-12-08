@@ -33,6 +33,13 @@ The kit keeps itself up to date: before video work, Claude checks GitHub for a n
 - "Add title cards for each topic": colored cards that slide in at the bottom left with a whoosh in and out. The text has very high contrast for low-vision viewers, and the cards stay clear of your face.
 - "Add this song as background music": the song is timed to the video, sits quietly under your voice, stops when the video ends, and fades out as the picture fades to black.
 - "Get more sound effects" or "download more music for future videos": free, legal sources only, with credit lines ready to paste into the description.
+- "Slow that down" or "freeze on that moment": slow motion, freeze frames and slow-motion replays.
+- "Cut the part where I talk about the weather": edit by what you said. Claude reads the transcript with times, finds the words, tells you exactly what would go, and cuts cleanly between words.
+- "Check the picture": looks through the whole video for dark, washed-out or blurry stretches, a covered camera, or your face leaving the frame.
+- "Make a Short from this": finds the best 30 to 60 seconds, opens it in a new tab, and makes it vertical with captions, the crop following your face.
+- "Make chapters and a description": YouTube chapters from your title cards, plus music credits, ready to paste.
+- "Export the audio as an MP3": the sound of the whole project, for a podcast feed.
+- "Make a thumbnail": finds frames where your face is clear and sharp, and puts big, high-contrast text on one.
 - "Save and render": an MP4 ready for YouTube, checked, put in your finished-videos folder with its subtitles.
 - "Check my setup" or "update the video tools": finds and fixes anything missing.
 
@@ -66,6 +73,7 @@ To go back to REAPER's and OSARA's standard keys, press Enter on "Turn custom ke
   - start-cleanup, sound-effects, title-cards, add-music and render-video: one for each step.
   - voice-sound: the noise remover and voice sound modes.
   - voiceover: talking over footage.
+  - video-extras: slow motion, edit by words, picture check, Shorts, chapters, MP3 and thumbnails.
   - setup-video-tools: install, update and repair.
 - claude\memory: starter memory files, so Claude knows from the first conversation that you use a screen reader, where the tools are, and the default video style.
 

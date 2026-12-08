@@ -1,6 +1,6 @@
 ---
 name: edit-video
-description: The whole workflow for editing a video (YouTube, commentary, podcast, vlog, gameplay, music, voiceover, social media or story format) in REAPER with a blind creator who uses a screen reader, and the order the other video skills run in. Use when the user wants to edit, finish, polish or work on a video in REAPER, asks "what's next" on a video, asks what Claude can do with their video, or picks a video format or style (podcast, YouTube, commentary, vlog, gameplay, music recording, social media, TikTok, Shorts, story), or asks for zooms or punch-ins.
+description: The whole workflow for editing a video (YouTube, commentary, podcast, vlog, gameplay, music, voiceover, social media or story format) in REAPER with a blind creator who uses a screen reader, and the order the other video skills run in. Use when the user wants to edit, finish, polish or work on a video in REAPER, asks "what's next" on a video, asks what Claude can do with their video, or picks a video format or style (podcast, YouTube, commentary, vlog, gameplay, music recording, social media, TikTok, Shorts, story), or asks for zooms or punch-ins. The extras (slow motion, edit by words, picture check, Shorts, chapters, MP3, thumbnails) are in `video-extras`.
 ---
 
 # Editing a video in REAPER with a screen reader user
@@ -53,13 +53,15 @@ If REAPER has no project open with the recording:
 
 1. **Clean up** (`start-cleanup`): fillers, repeats, pauses, breaths, stutters, hmms, then the fast-paced pass, then subtitles. Every cut moves later clips, so this comes first.
    Then, as the format says: **voice sound** (`voice-sound`: noise remover and studio, standard or theater voice) and **zooms** (`python zooms.py pop`, `punch` or `push`; after every later cut, run it again so the zooms follow the new cuts).
+   **Slow motion, freeze frames, replays, cuts by what was said** (`video-extras`) also come here, before sounds, cards and music, because they change the length.
 2. **Inserting a correction clip**, if any: split at true silence, shift every later item on every track by its length, clean it, then shift later sound effects left by what the clean-up removed. Run `check_tl.py` afterwards: the speech track must have no gaps or overlaps.
 3. **Subtitles again** if the edit changed (`make_subtitles.py`), because cards and sounds use its word times.
 4. **Sound effects** (`sound-effects`): quick whooshes at topic changes, fitting hits and jokes.
 5. **Title cards** (`title-cards`): a colored card per topic, with a sound in and a sound out.
 6. **Music** (`add-music`): background song under the whole video, silent slowed ending, fade to black. Music before cards is fine too, but always after the clean-up.
 7. **Final check**: master loudness about -14 LUFS, true peak below -1 dB (`mcp__reaper__measure_loudness`). If the peak is too high, find the loud spot by measuring halves of the timeline; turn down a single sound or the master slightly rather than adding a limiter.
-8. **Render** (`render-video`) only when asked.
+   Offer the **picture check** (`picture_check.py`, see `video-extras`): dark, blurry, blocked camera, face out of frame.
+8. **Render** (`render-video`) only when asked. Afterwards offer: chapters and a description, a thumbnail, an MP3, Shorts from the best moments (`video-extras`).
 
 After each step, say in one line what changed and what comes next, for example: "Cleaned: 2 minutes 10 seconds removed. Next: subtitles, then sound effects. Shall I go on?" The user can also ask for several steps at once ("clean it up and add music"); then run them in this order without stopping.
 
@@ -68,7 +70,7 @@ After each step, say in one line what changed and what comes next, for example: 
 - Never move items while walking a track by index: REAPER re-sorts and items move twice. Collect them first, then move.
 - `AddRemoveReaScript(..., commit=true)` rewrites reaper-kb.ini and drops hand-added keys; edit reaper-kb.ini only while REAPER is closed.
 - **Captions on the video** (`captions.py VIDEO.words.json --style pop` or `--style subtitle`, `--position`, `--color`, `--size`): always after the last cut and a fresh `make_subtitles.py`, because they use its word times. Run it again after any later cut. `captions.py off` removes them. Still upload the .srt to YouTube too.
-- **Vertical 9:16** (`vertical.py on --focus 0.5`, `--at 1:30=0.8` to reframe, `vertical.py split --cam x,y,w,h` for gameplay with a facecam, `vertical.py off`): look at frames with `video_frame.py` first to find where the face or facecam is (parts of the width and height, 0 to 1), and check a frame afterwards. Render then makes 1080x1920 by itself.
+- **Vertical 9:16** (`vertical.py on --follow` follows the face by itself, `vertical.py on --focus 0.5`, `--at 1:30=0.8` to reframe, `vertical.py split --cam x,y,w,h` for gameplay with a facecam, `vertical.py off`): look at frames with `video_frame.py` first to find where the face or facecam is (parts of the width and height, 0 to 1), and check a frame afterwards. Render then makes 1080x1920 by itself.
 - Track order from the top: Fade, Captions, Title cards, Zooms, Vertical, the video. The tools put each track in its place.
 - Zooms are video processor items on a "Zooms" track just above the video, so cards and the fade are not zoomed. They zoom the whole frame: a tall picture with black bars at the sides grows into the bars as it zooms, which is correct.
 - Item fades fade only the sound. Picture fades and cards are video processor items (`video_fx.py`).
