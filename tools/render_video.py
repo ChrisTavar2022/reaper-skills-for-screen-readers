@@ -64,6 +64,16 @@ def main():
     data = ms.dump_items()
     if not name:
         name = os.path.splitext(os.path.basename(data.get("project") or ""))[0] or "video"
+    # vertical.py crops the picture to 9:16 on a "Vertical" track
+    if not (w and h) and paths.run_lua('''
+for i = 0, reaper.CountTracks(0) - 1 do
+  local tr = reaper.GetTrack(0, i)
+  local _, n = reaper.GetTrackName(tr)
+  if n:lower() == "vertical" and reaper.CountTrackMediaItems(tr) > 0 then write_result("yes") return end
+end
+write_result("no")''', name="isvert") == "yes":
+        w, h = 1080, 1920
+        print("The video is vertical (9:16): rendering 1080x1920.")
     if not (w and h and fps):
         items = [i for i in data["items"] if os.path.exists(i["file"])]
         track = ms.speech_track(items)

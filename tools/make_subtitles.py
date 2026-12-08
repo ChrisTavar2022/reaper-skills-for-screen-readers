@@ -97,7 +97,7 @@ def speech_track(items):
     """The speech track: the one with the most cleaned clip time, else the most clip time.
     Never a track named Music, Sound effects, Title cards or Fade, never files from the music or sound folders."""
     skip_dirs = tuple(os.path.normcase(d) for d in (paths.SFX_DIR, paths.MUSIC_DIR))
-    cands = [i for i in items if i["track_name"].strip().lower() not in ("music", "sound effects", "title cards", "fade", "zooms")
+    cands = [i for i in items if i["track_name"].strip().lower() not in ("music", "sound effects", "title cards", "fade", "zooms", "captions", "vertical")
              and not os.path.normcase(i["file"]).startswith(skip_dirs)] or items
     per, clean = {}, {}
     for i in cands:

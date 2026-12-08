@@ -44,7 +44,7 @@ FORMATS = {
         "voice": "standard", "zooms": "off", "cards": True, "music": True, "sfx": "ask",
     },
     "social": {
-        "label": "Social media (quick cuts, sounds and zooms)",
+        "label": "Social media (quick cuts, sounds, zooms and captions on the video)",
         "cleanup": "tight", "snap": 5, "sounds": "many",
         "voice": "studio", "zooms": "pop", "cards": True, "music": True, "sfx": True,
     },
@@ -113,6 +113,14 @@ def plan(name):
                   "ask": "Sound effects only where the user asks",
                   False: "No sound effects unless asked"}[f["sfx"]])
     steps.append("Background music  (add-music skill)" if f["music"] else "No music unless asked")
+    if name == "social":
+        steps.append("Captions on the video, the spoken word lit up, after the last cut and make_subtitles.py  "
+                     "(captions.py VIDEO.words.json --style pop)")
+        steps.append("If the recording is widescreen: make it vertical 9:16 (vertical.py on --focus where the face is; "
+                     "for gameplay with a facecam, vertical.py split --cam x,y,w,h). Look at a frame first to choose")
+    elif name in ("commentary", "gameplay", "vlog"):
+        steps.append("Offer captions on the video (captions.py VIDEO.words.json --style subtitle, or pop), and a vertical "
+                     "Shorts version (vertical.py) if they want one")
     steps.append("Final check and render  (render-video skill)")
     return steps
 

@@ -40,7 +40,7 @@ If REAPER has no project open with the recording:
 4. Ask which **format** this video is, as a short list (skip if the user already said, or memory says they always use one):
    - Podcast: natural, minimal cuts, no sounds added, studio voice.
    - YouTube: balanced cuts, title cards and background music.
-   - Social media: quick tight cuts, whooshes at the cuts, zooms at the cuts, cards and music (TikTok, Shorts, Reels).
+   - Social media: quick tight cuts, whooshes at the cuts, zooms at the cuts, captions on the video with the spoken word lit up, cards and music, vertical 9:16 (TikTok, Shorts, Reels).
    - YouTube commentary: snappy balanced cuts, a few whooshes, punch-ins, sound effects at jokes, cards and quiet music.
    - Vlog: minimal clean-up, words left alone, quick cuts on breaths and throat clearing.
    - Gameplay: only coughs and throat clearing cut, pauses kept, game sound untouched (no noise remover).
@@ -66,6 +66,9 @@ After each step, say in one line what changed and what comes next, for example: 
 
 - Never move items while walking a track by index: REAPER re-sorts and items move twice. Collect them first, then move.
 - `AddRemoveReaScript(..., commit=true)` rewrites reaper-kb.ini and drops hand-added keys; edit reaper-kb.ini only while REAPER is closed.
+- **Captions on the video** (`captions.py VIDEO.words.json --style pop` or `--style subtitle`, `--position`, `--color`, `--size`): always after the last cut and a fresh `make_subtitles.py`, because they use its word times. Run it again after any later cut. `captions.py off` removes them. Still upload the .srt to YouTube too.
+- **Vertical 9:16** (`vertical.py on --focus 0.5`, `--at 1:30=0.8` to reframe, `vertical.py split --cam x,y,w,h` for gameplay with a facecam, `vertical.py off`): look at frames with `video_frame.py` first to find where the face or facecam is (parts of the width and height, 0 to 1), and check a frame afterwards. Render then makes 1080x1920 by itself.
+- Track order from the top: Fade, Captions, Title cards, Zooms, Vertical, the video. The tools put each track in its place.
 - Zooms are video processor items on a "Zooms" track just above the video, so cards and the fade are not zoomed. They zoom the whole frame: a tall picture with black bars at the sides grows into the bars as it zooms, which is correct.
 - Item fades fade only the sound. Picture fades and cards are video processor items (`video_fx.py`).
 - A modal dialog blocks the MCP bridge; `save_project` may report a timeout while the save works (check the .rpp time).

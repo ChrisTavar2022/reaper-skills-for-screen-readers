@@ -46,6 +46,7 @@
         <li><a href="#say-cleanup">Clean-up</a></li>
         <li><a href="#say-voice">Noise remover and voice sound</a></li>
         <li><a href="#say-zooms">Zooms</a></li>
+        <li><a href="#say-captions">Captions on the video and vertical video</a></li>
         <li><a href="#say-sfx">Sound effects</a></li>
         <li><a href="#say-cards">Title cards</a></li>
         <li><a href="#say-music">Background music</a></li>
@@ -105,7 +106,7 @@
   <tbody>
     <tr><th scope="row">"This one's a podcast"</th><td>Natural, minimal cuts, no sounds added, studio voice, no zooms, cards or music.</td></tr>
     <tr><th scope="row">"Make it a YouTube video"</th><td>Balanced cuts, standard voice, title cards and background music.</td></tr>
-    <tr><th scope="row">"Social media style" / "make it a TikTok"</th><td>Tight quick cuts, whooshes at the cuts, studio voice, zooms at the cuts, cards and music.</td></tr>
+    <tr><th scope="row">"Social media style" / "make it a TikTok"</th><td>Tight quick cuts, whooshes at the cuts, studio voice, zooms at the cuts, captions on the video, cards and music, and vertical 9:16 if the recording is widescreen.</td></tr>
     <tr><th scope="row">"This is a commentary video"</th><td>Snappy balanced cuts, a few whooshes, studio voice, punch-ins, sound effects at the jokes, cards and quiet music.</td></tr>
     <tr><th scope="row">"It's a vlog"</th><td>Minimal clean-up: your words are left alone, but breaths, coughs and throat clearing are cut quickly, and only pauses over 1.5 s are shortened.</td></tr>
     <tr><th scope="row">"This is gameplay"</th><td>Only coughs and throat clearing are cut. Pauses stay, because the game keeps going. No noise remover, because it would treat the game sound as noise.</td></tr>
@@ -156,6 +157,22 @@
   </tbody>
 </table>
 <p>Title cards and the fade to black are never zoomed. After more cuts, ask for the zooms again so they follow the new cuts.</p>
+
+<h3 id="say-captions">Captions on the video and vertical video</h3>
+<table>
+  <caption>Caption and vertical video requests</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"Put captions on the video"</th><td>Big uppercase words, three at a time with a black outline, and the word being spoken lit up in yellow (pop style).</td></tr>
+    <tr><th scope="row">"Subtitle-style captions"</th><td>Up to seven words on a dark box near the bottom, with the spoken word in colour.</td></tr>
+    <tr><th scope="row">"Make the captions green" / "bigger" / "at the top"</th><td>Colour (yellow, green, cyan, pink, orange, white), size and position (bottom, middle, top).</td></tr>
+    <tr><th scope="row">"Turn the captions off"</th><td>Removes them from the picture. The subtitle file for YouTube stays.</td></tr>
+    <tr><th scope="row">"Make it vertical for Shorts"</th><td>Crops a widescreen video to 9:16 around your face or the action, with no black bars. The render becomes 1080 by 1920.</td></tr>
+    <tr><th scope="row">"Vertical with my facecam on top"</th><td>Gameplay layout: your facecam fills the top third and the game the rest.</td></tr>
+    <tr><th scope="row">"Back to widescreen"</th><td>Removes the vertical crop.</td></tr>
+  </tbody>
+</table>
+<p>Captions use the word times from the subtitles, so they are made after the last cut. A video recorded upright on a phone is already vertical and renders vertical by itself.</p>
 
 <h3 id="say-sfx">Sound effects</h3>
 <table>
@@ -338,6 +355,8 @@
   <tbody>
     <tr><th scope="row">formats.py</th><td><code>formats.py social</code></td><td>Chooses the video format and lists its steps</td></tr>
     <tr><th scope="row">zooms.py</th><td><code>zooms.py pop --amount 1.2</code></td><td>Punch-ins, gliding zooms or slow push-ins at the cuts</td></tr>
+    <tr><th scope="row">captions.py</th><td><code>captions.py video.words.json --style pop</code></td><td>Captions on the picture with the spoken word lit up</td></tr>
+    <tr><th scope="row">vertical.py</th><td><code>vertical.py split --cam 0.75,0.72,0.25,0.28</code></td><td>9:16 crop for Shorts, or the facecam-on-top gameplay layout</td></tr>
     <tr><th scope="row">modes.py</th><td><code>modes.py balanced --snap 4 --sounds few</code></td><td>Shows or changes the clean-up mode</td></tr>
     <tr><th scope="row">run_cleanup.py</th><td><code>run_cleanup.py selected --mode tight</code></td><td>Cleans one clip</td></tr>
     <tr><th scope="row">fast_pass.py</th><td><code>fast_pass.py</code></td><td>Whole-video pass: leftover fillers, breaths, coughs, pauses, and the automatic whooshes</td></tr>
