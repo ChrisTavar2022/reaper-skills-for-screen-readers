@@ -10,7 +10,7 @@ Everything here was built and tested while editing a real 8-minute video, from t
 2. Download this kit, then press Enter on install.cmd. It finds your REAPER, including a portable copy, and sets up everything else, including the keys.
 3. Open REAPER, start Claude Code and say "let's edit a new video".
 
-The full steps are in INSTALL.md. Every command, key and mode is in docs\Command reference.html, a page with a table of contents and tables that opens in any browser.
+The full steps are in INSTALL.md. Every command, key and mode is in docs\Command reference.html, a page that opens in any browser. It starts with a quick "I want to..." guide that gives the phrase to say to Claude for each job, then has a table of contents and a captioned table for every topic.
 
 The kit keeps itself up to date: before video work, Claude checks GitHub for a new version (at most every 6 hours) and installs it, without closing REAPER.
 

@@ -38,7 +38,11 @@
 <nav aria-labelledby="toc-heading">
   <h2 id="toc-heading">Contents</h2>
   <ol>
-    <li><a href="#start">Getting started</a></li>
+    <li><a href="#start">Getting started</a>
+      <ol>
+        <li><a href="#quick">Quick guide: I want to...</a></li>
+      </ol>
+    </li>
     <li><a href="#say">What to say to Claude</a>
       <ol>
         <li><a href="#say-edit">Editing a video, start to finish</a></li>
@@ -50,6 +54,9 @@
         <li><a href="#say-sfx">Sound effects</a></li>
         <li><a href="#say-cards">Title cards</a></li>
         <li><a href="#say-music">Background music</a></li>
+        <li><a href="#say-songs">Music recordings</a></li>
+        <li><a href="#say-check">Checking the picture</a></li>
+        <li><a href="#say-prefs">Your preferences</a></li>
         <li><a href="#say-render">Render and finish</a></li>
         <li><a href="#say-setup">Setup, updates and repairs</a></li>
       </ol>
@@ -63,10 +70,18 @@
         <li><a href="#modes-voice">Voice sound modes</a></li>
       </ol>
     </li>
-    <li><a href="#keys">Keys in REAPER</a></li>
+    <li><a href="#keys">Keys in REAPER</a>
+      <ol>
+        <li><a href="#actions">REAPER actions</a></li>
+      </ol>
+    </li>
     <li><a href="#files">Files you can press Enter on</a></li>
     <li><a href="#skills">The Claude skills</a></li>
-    <li><a href="#tools">Tools Claude runs</a></li>
+    <li><a href="#tools">Tools Claude runs</a>
+      <ol>
+        <li><a href="#helpers">Helper files</a></li>
+      </ol>
+    </li>
     <li><a href="#install">Installer options</a></li>
     <li><a href="#places">Where things are</a></li>
     <li><a href="#trouble">Troubleshooting</a></li>
@@ -81,6 +96,35 @@
   <li>In the kit folder, press Enter on <code>install.cmd</code>.</li>
   <li>Open REAPER, start Claude Code, and say "let's edit a new video".</li>
 </ol>
+<h3 id="quick">Quick guide: I want to...</h3>
+<p>Find what you want to do, then say the phrase to Claude in your own words. Each row links to the section with more choices.</p>
+<table>
+  <caption>Goals and what to say</caption>
+  <thead><tr><th scope="col">I want to...</th><th scope="col">Say</th><th scope="col">More in</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Start editing a new recording</th><td>"Let's edit a new video"</td><td><a href="#say-edit">Editing a video</a></td></tr>
+    <tr><th scope="row">Pick the style of the whole video</th><td>"This one's a podcast" (or YouTube, commentary, social media, vlog, gameplay, music recording, story)</td><td><a href="#say-format">Video format</a></td></tr>
+    <tr><th scope="row">Remove ums, pauses, breaths and coughs</th><td>"Start cleanup"</td><td><a href="#say-cleanup">Clean-up</a></td></tr>
+    <tr><th scope="row">Choose how much gets cut</th><td>"Clean it up tight" (or balanced, natural, light, gameplay)</td><td><a href="#modes-cleanup">Clean-up modes</a></td></tr>
+    <tr><th scope="row">Make the cuts faster or calmer</th><td>"Snappiness 4" or "make the cuts snappier"</td><td><a href="#modes-snap">Snappiness</a></td></tr>
+    <tr><th scope="row">Cut a mistake at a time I know</th><td>"Cut from 3:32.1 to 3:35"</td><td><a href="#say-edit">Editing a video</a></td></tr>
+    <tr><th scope="row">Get rid of hiss, hum or room noise</th><td>"Remove the background noise"</td><td><a href="#say-voice">Noise remover</a></td></tr>
+    <tr><th scope="row">Make my voice sound better</th><td>"Make it sound like a studio"</td><td><a href="#modes-voice">Voice sound modes</a></td></tr>
+    <tr><th scope="row">Add sound effects</th><td>"At 0:31.250 insert number 12" or "add funny sounds at the jokes"</td><td><a href="#say-sfx">Sound effects</a></td></tr>
+    <tr><th scope="row">Show topic names on screen</th><td>"Add title cards for each topic"</td><td><a href="#say-cards">Title cards</a></td></tr>
+    <tr><th scope="row">Put words on the video</th><td>"Put captions on the video"</td><td><a href="#say-captions">Captions</a></td></tr>
+    <tr><th scope="row">Hide jump cuts</th><td>"Add punch-ins at the cuts"</td><td><a href="#say-zooms">Zooms</a></td></tr>
+    <tr><th scope="row">Make a Short, TikTok or Reel</th><td>"Make it vertical for Shorts"</td><td><a href="#say-captions">Vertical video</a></td></tr>
+    <tr><th scope="row">Add background music</th><td>"Add this song as background music"</td><td><a href="#say-music">Background music</a></td></tr>
+    <tr><th scope="row">Finish a song I recorded</th><td>"Trim and fade my song"</td><td><a href="#say-songs">Music recordings</a></td></tr>
+    <tr><th scope="row">Know what is on screen</th><td>"What's on screen at 2:30?"</td><td><a href="#say-check">Checking the picture</a></td></tr>
+    <tr><th scope="row">Make the finished MP4</th><td>"Save and render"</td><td><a href="#say-render">Render and finish</a></td></tr>
+    <tr><th scope="row">Get the newest version of the kit</th><td>"Update the video tools"</td><td><a href="#say-setup">Setup and updates</a></td></tr>
+    <tr><th scope="row">Use REAPER's normal keys again</th><td>"Turn my custom keys off"</td><td><a href="#say-setup">Setup and updates</a></td></tr>
+    <tr><th scope="row">Fix something that stopped working</th><td>"Check my setup"</td><td><a href="#trouble">Troubleshooting</a></td></tr>
+  </tbody>
+</table>
+
 <p class="note">Claude never saves, renders or deletes anything unless you ask. Every change is one undo step, so <kbd>Ctrl+Z</kbd> works.</p>
 
 <h2 id="say">2. What to say to Claude</h2>
@@ -211,6 +255,43 @@
   </tbody>
 </table>
 
+<h3 id="say-songs">Music recordings</h3>
+<table>
+  <caption>Requests for songs and music you recorded</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"It's a music recording"</th><td>Chooses the music format: nothing inside the song is ever cut, and there's no noise remover or voice tone.</td></tr>
+    <tr><th scope="row">"Trim and fade my song"</th><td>Finds the first note and where the last sound dies away, trims the silence before and after, and adds a short fade in and a 2.5-second fade out. Claude says what it would do first.</td></tr>
+    <tr><th scope="row">"Keep more silence before the first note"</th><td>Changes how much is kept before the song starts (0.3 seconds by default) or after it ends (1.5 seconds).</td></tr>
+    <tr><th scope="row">"Longer fade out"</th><td>Changes the fade at the end.</td></tr>
+    <tr><th scope="row">"Make it loud enough for YouTube"</th><td>Measures the loudness and brings it to about -14 LUFS with peaks below -1 dB.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-check">Checking the picture</h3>
+<table>
+  <caption>Requests about what is on screen</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"What's on screen at 2:30?"</th><td>Claude takes a picture of the video at that time, with cards, captions and zooms, and describes it.</td></tr>
+    <tr><th scope="row">"Am I in the frame?" / "Is it too dark?"</th><td>Claude looks at frames and tells you what it sees.</td></tr>
+    <tr><th scope="row">"Do the captions cover my face?"</th><td>Checks frames where captions and cards are showing.</td></tr>
+    <tr><th scope="row">"Where is my facecam?"</th><td>Finds it in a frame, for the vertical gameplay layout.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="say-prefs">Your preferences</h3>
+<table>
+  <caption>Telling Claude how you like to work</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"I always make gameplay videos"</th><td>Claude remembers your usual format and stops asking each time.</td></tr>
+    <tr><th scope="row">"Remember: no crude meme sounds"</th><td>Saved to Claude's memory and followed in every video.</td></tr>
+    <tr><th scope="row">"My finished videos go in this folder"</th><td>Remembered for every render.</td></tr>
+    <tr><th scope="row">"What do you remember about my videos?"</th><td>Claude lists what it has saved, and you can change or remove any of it.</td></tr>
+  </tbody>
+</table>
+
 <h3 id="say-render">Render and finish</h3>
 <table>
   <caption>Render requests</caption>
@@ -318,6 +399,24 @@
   </tbody>
 </table>
 
+<h3 id="actions">REAPER actions</h3>
+<p>These are in REAPER's Actions list (<kbd>?</kbd> opens it; type part of the name to find one). Most have the keys above.</p>
+<table>
+  <caption>Actions the kit adds to REAPER</caption>
+  <thead><tr><th scope="col">Action</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Clean up selected clip</th><td>Runs the clean-up on the selected clip in your current mode, without asking Claude</td></tr>
+    <tr><th scope="row">Copy cursor position</th><td>Copies the cursor time to paste to Claude</td></tr>
+    <tr><th scope="row">Stop and move cursor here</th><td>Stops and leaves the cursor where playback stopped</td></tr>
+    <tr><th scope="row">Play or stop here</th><td>Space: play from the cursor or stop</td></tr>
+    <tr><th scope="row">Step cursor back / Step cursor forward</th><td>The arrow keys with a short preview</td></tr>
+    <tr><th scope="row">Mark selection start / Mark selection end</th><td>The bracket keys</td></tr>
+    <tr><th scope="row">Play marked section</th><td>Plays between the marks</td></tr>
+    <tr><th scope="row">Hear the cut</th><td>Plays around the marked section without it</td></tr>
+    <tr><th scope="row">Delete selection</th><td>Removes the marked section and closes the gap</td></tr>
+  </tbody>
+</table>
+
 <h2 id="files">5. Files you can press Enter on</h2>
 <table>
   <caption>Files in the kit folder</caption>
@@ -335,7 +434,7 @@
   <caption>Skills and when Claude uses them</caption>
   <thead><tr><th scope="col">Skill</th><th scope="col">Used when you ask about</th></tr></thead>
   <tbody>
-    <tr><th scope="row">edit-video</th><td>Editing a video in general, what's next, the order of steps, the rules Claude follows</td></tr>
+    <tr><th scope="row">edit-video</th><td>Editing a video in general, what's next, the order of steps, video formats, zooms, captions on the video, vertical video, checking frames, and the rules Claude follows</td></tr>
     <tr><th scope="row">start-cleanup</th><td>Clean-up, modes, snappiness, sounds at cuts, subtitles</td></tr>
     <tr><th scope="row">voice-sound</th><td>Noise removal and the voice sound modes</td></tr>
     <tr><th scope="row">sound-effects</th><td>Sound effects by number, whooshes, jokes, getting more sounds</td></tr>
@@ -377,6 +476,24 @@
     <tr><th scope="row">build_sfx_pages.py</th><td><code>build_sfx_pages.py</code></td><td>Numbers new sounds and rebuilds the player page</td></tr>
     <tr><th scope="row">get_kevin_macleod.py</th><td><code>get_kevin_macleod.py</code></td><td>Kevin MacLeod music</td></tr>
     <tr><th scope="row">get_ccmixter.py</th><td><code>get_ccmixter.py</code></td><td>ccMixter instrumentals</td></tr>
+  </tbody>
+</table>
+
+<h3 id="helpers">Helper files</h3>
+<p>These work behind the scenes. You never need to run them.</p>
+<table>
+  <caption>Helper files used by the tools</caption>
+  <thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">clean_clip.py</th><td>The clean-up itself, run by the "Clean up selected clip" action</td></tr>
+    <tr><th scope="row">transcribe.py</th><td>Speech recognition (Whisper) for the clean-up and subtitles</td></tr>
+    <tr><th scope="row">audio_load.py</th><td>Reads audio from video and sound files</td></tr>
+    <tr><th scope="row">paths.py</th><td>Where everything is, and how the tools talk to REAPER</td></tr>
+    <tr><th scope="row">video_fx.py</th><td>Builds the picture effects for cards, zooms, captions and fades</td></tr>
+    <tr><th scope="row">dump_items.lua</th><td>Lists the clips in the project for the other tools</td></tr>
+    <tr><th scope="row">voice_chain.lua</th><td>Adds the voice chain (EQ, compressor, limiter) to the voice track</td></tr>
+    <tr><th scope="row">capture_window.ps1</th><td>Takes a picture of a window, for checking the video</td></tr>
+    <tr><th scope="row">luacheck.py</th><td>Checks Lua scripts for mistakes (for people changing the kit)</td></tr>
   </tbody>
 </table>
 
