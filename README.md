@@ -21,6 +21,8 @@ The kit keeps itself up to date: before video work, Claude checks GitHub for a n
   - Balanced: a nice easy cut of silences, ums, hmms and throat clearing. Breaths stay.
   - Natural: few cuts, only long silences, coughs, throat clearing and obvious ums.
   - Say how snappy you want the cuts, from 1 (relaxed) to 5 (super snappy), and whether you want a whoosh added at the big jump cuts automatically. For example: "clean it up balanced, snappiness 4, with a few whooshes".
+- "This one's a podcast" or "social media style": the video format sets everything at once. Podcast is natural minimal cuts with no sounds. YouTube is balanced cuts with cards and music. Social media is quick cuts with whooshes and zooms at the cuts. Story is calm with a warm voice and a slow push-in.
+- "Add punch-ins at the cuts": zooms that change the framing at each jump cut, or a slow push-in.
 - "Remove the background noise": a noise remover that learns the noise by itself, with five sounds: natural, standard, studio (podcast), open theater (stage reverb) and outdoor (wind and traffic). It runs live in REAPER, so nothing is rendered and Ctrl+Z undoes it.
 - "Add a whoosh at every topic change" or "at 0:31.250 insert number 12": sound effects from a numbered library that you can browse on an accessible web page.
 - "Add title cards for each topic": colored cards that slide in at the bottom left with a whoosh in and out. The text has very high contrast for low-vision viewers, and the cards stay clear of your face.

@@ -8,6 +8,7 @@ settings.json
 registered_scripts.json
 replaced_keys.txt
 cleanup_mode.json
+video_format.json
 update_state.json
 kit/
 kit.new/
