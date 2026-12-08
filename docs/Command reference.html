@@ -106,6 +106,10 @@
     <tr><th scope="row">"This one's a podcast"</th><td>Natural, minimal cuts, no sounds added, studio voice, no zooms, cards or music.</td></tr>
     <tr><th scope="row">"Make it a YouTube video"</th><td>Balanced cuts, standard voice, title cards and background music.</td></tr>
     <tr><th scope="row">"Social media style" / "make it a TikTok"</th><td>Tight quick cuts, whooshes at the cuts, studio voice, zooms at the cuts, cards and music.</td></tr>
+    <tr><th scope="row">"This is a commentary video"</th><td>Snappy balanced cuts, a few whooshes, studio voice, punch-ins, sound effects at the jokes, cards and quiet music.</td></tr>
+    <tr><th scope="row">"It's a vlog"</th><td>Minimal clean-up: your words are left alone, but breaths, coughs and throat clearing are cut quickly, and only pauses over 1.5 s are shortened.</td></tr>
+    <tr><th scope="row">"This is gameplay"</th><td>Only coughs and throat clearing are cut. Pauses stay, because the game keeps going. No noise remover, because it would treat the game sound as noise.</td></tr>
+    <tr><th scope="row">"It's a music recording"</th><td>Never cut. Silence trimmed at the start and end, fades, and loudness for YouTube.</td></tr>
     <tr><th scope="row">"Make it a story"</th><td>Calm natural cuts, warm theater voice, a slow push-in on the picture and soft music.</td></tr>
     <tr><th scope="row">"Social media, but no music"</th><td>Any part of a format can be changed on its own.</td></tr>
   </tbody>
@@ -117,7 +121,7 @@
   <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
   <tbody>
     <tr><th scope="row">"Start cleanup"</th><td>Removes fillers, repeats, pauses, breaths, coughs and throat clearing according to your mode, sets the voice level and makes subtitles.</td></tr>
-    <tr><th scope="row">"Clean it up tight" / "balanced" / "natural"</th><td>Changes the clean-up mode, then cleans. The mode is remembered.</td></tr>
+    <tr><th scope="row">"Clean it up tight" / "balanced" / "natural" / "light" / "gameplay"</th><td>Changes the clean-up mode, then cleans. The mode is remembered.</td></tr>
     <tr><th scope="row">"Make the cuts snappier" / "calmer"</th><td>Moves the snappiness up or down one step.</td></tr>
     <tr><th scope="row">"Add a few whooshes at the jump cuts"</th><td>Turns on automatic sounds at the biggest cuts (few or many).</td></tr>
     <tr><th scope="row">"Clean up this clip only"</th><td>Cleans just the selected clip.</td></tr>
@@ -216,23 +220,29 @@
 
 <h3 id="modes-format">Video formats</h3>
 <table>
-  <caption>The four video formats and what each one sets</caption>
+  <caption>The eight video formats and what each one sets</caption>
   <thead><tr><th scope="col">Format</th><th scope="col">Cuts</th><th scope="col">Sounds at cuts</th><th scope="col">Voice</th><th scope="col">Zooms</th><th scope="col">Cards and music</th></tr></thead>
   <tbody>
     <tr><th scope="row">Podcast</th><td>Natural, snappiness 2</td><td>Off</td><td>Studio</td><td>Off</td><td>Neither</td></tr>
     <tr><th scope="row">YouTube</th><td>Balanced, snappiness 3</td><td>Off</td><td>Standard</td><td>Off</td><td>Both</td></tr>
     <tr><th scope="row">Social media</th><td>Tight, snappiness 5</td><td>Many</td><td>Studio</td><td>Pop (gliding punch-ins)</td><td>Both, plus sound effects at jokes</td></tr>
+    <tr><th scope="row">YouTube commentary</th><td>Balanced, snappiness 4</td><td>Few</td><td>Studio</td><td>Punch-ins</td><td>Both, plus sound effects at jokes</td></tr>
+    <tr><th scope="row">Vlog</th><td>Light, snappiness 3</td><td>Off</td><td>Standard</td><td>Off</td><td>Both</td></tr>
+    <tr><th scope="row">Gameplay</th><td>Gameplay (coughs and throat clearing only)</td><td>Off</td><td>None (game sound stays untouched)</td><td>Off</td><td>Cards, no music</td></tr>
+    <tr><th scope="row">Music recording</th><td>None: never cut</td><td>Off</td><td>None</td><td>Off</td><td>Neither</td></tr>
     <tr><th scope="row">Story</th><td>Natural, snappiness 1</td><td>Off</td><td>Open theater</td><td>Slow push-in</td><td>Both</td></tr>
   </tbody>
 </table>
 
 <h3 id="modes-cleanup">Clean-up modes</h3>
 <table>
-  <caption>The three clean-up modes</caption>
+  <caption>The five clean-up modes</caption>
   <thead><tr><th scope="col">Mode</th><th scope="col">Cuts</th><th scope="col">Keeps</th><th scope="col">Usual snappiness</th><th scope="col">Good for</th></tr></thead>
   <tbody>
     <tr><th scope="row">Tight</th><td>Every um, uh, hmm, stutter, repeated word, breath, cough and throat clear; every pause cut very short</td><td>Only the words</td><td>5 (0.08 s)</td><td>TikTok, Shorts, Reels</td></tr>
     <tr><th scope="row">Balanced</th><td>Ums, uhs, hmms, stutters, coughs, throat clearing, long silences</td><td>Breaths and short natural pauses</td><td>3 (0.25 s)</td><td>Most YouTube videos</td></tr>
+    <tr><th scope="row">Light</th><td>Breaths, coughs and throat clearing, cut quickly; pauses over 1.5 s shortened</td><td>Every word, including ums and repeats</td><td>3 (0.25 s)</td><td>Vlogs</td></tr>
+    <tr><th scope="row">Gameplay</th><td>Only coughs and throat clearing</td><td>Every pause, because the game keeps going</td><td>3 (0.25 s)</td><td>Gameplay, let's plays</td></tr>
     <tr><th scope="row">Natural</th><td>Long silences, coughs, throat clearing, obvious ums and uhs</td><td>Hmms, repeats, breaths, natural rhythm</td><td>1 (0.6 s)</td><td>Stories, tutorials, calm videos</td></tr>
   </tbody>
 </table>

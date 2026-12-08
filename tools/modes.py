@@ -2,7 +2,7 @@
 
 Usage:
     python modes.py                          say the current settings and the choices
-    python modes.py tight|balanced|natural   choose a mode (its usual snappiness and sounds come with it)
+    python modes.py tight|balanced|natural|light|gameplay   choose a mode (its usual snappiness and sounds come with it)
     python modes.py balanced --snap 4 --sounds few
         --snap 1 to 5      1 = relaxed pauses (0.6 s) ... 5 = super snappy (0.08 s)
         --sounds off|few|many   add a quick whoosh at the biggest jump cuts automatically
@@ -15,6 +15,10 @@ The modes:
             breaths and short natural pauses stay. Good for most YouTube videos.
   natural   Few cuts. Only long silences, coughs and throat clearing go, plus obvious ums and uhs.
             Repeats, hmms and breaths stay. Good for stories, tutorials and calm videos.
+  light     Minimal clean-up: the words are left alone (no ums or repeats cut), but breaths, coughs
+            and throat clearing are cut quickly, and only pauses over 1.5 s are shortened. Vlogs.
+  gameplay  Only coughs and throat clearing are cut. Pauses are never shortened, because the game
+            keeps going while you are quiet. Gameplay and let's plays.
 """
 import json, os, sys
 
@@ -39,6 +43,20 @@ MODES = {
         "snap": 3, "sounds": "off",
         "fillers": True, "hidden_fillers": True, "repeats": True, "breaths": False, "max_pause": 0.8,
         "pass_fillers": True, "pass_hmms_and_stutters": True, "pass_breaths": False, "pass_noises": True,
+    },
+    "light": {
+        "label": "Light (minimal clean-up, quick cuts on breaths and throat clearing)",
+        "snap": 3, "sounds": "off",
+        "fillers": False, "hidden_fillers": False, "repeats": False, "breaths": True, "max_pause": 1.5,
+        "pass_fillers": False, "pass_hmms_and_stutters": False, "pass_breaths": True, "pass_noises": True,
+        "pass_pause_min": 1.5,
+    },
+    "gameplay": {
+        "label": "Gameplay (only coughs and throat clearing cut; pauses kept, because the game keeps going)",
+        "snap": 3, "sounds": "off",
+        "fillers": False, "hidden_fillers": False, "repeats": False, "breaths": False, "max_pause": 9999,
+        "pass_fillers": False, "pass_hmms_and_stutters": False, "pass_breaths": False, "pass_noises": True,
+        "pass_pause_min": 9999,
     },
     "natural": {
         "label": "Natural (few cuts)",
@@ -72,7 +90,10 @@ def describe(s=None):
     s = s or current()
     sounds = {"off": "no automatic sounds", "few": "a whoosh at the biggest jump cuts, at most one every 20 seconds",
               "many": "a whoosh at most jump cuts, at most one every 8 seconds"}[s["sounds"]]
-    return (f"Clean-up mode: {s['label']}. Snappiness {s['snap']} of 5 (pauses cut to {s['gap']:.2f} s). "
+    m = s.get("pass_pause_min", 0)
+    pauses = ("pauses kept" if m >= 60 else f"pauses over {m:.1f} s cut to {s['gap']:.2f} s" if m > 0
+              else f"pauses cut to {s['gap']:.2f} s")
+    return (f"Clean-up mode: {s['label']}. Snappiness {s['snap']} of 5 ({pauses}). "
             f"Sounds: {sounds}.")
 
 

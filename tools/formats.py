@@ -6,13 +6,20 @@ Usage:
     python formats.py --plan           the steps for the current format, one per line (for Claude)
 
 The formats:
-  podcast   Natural, minimal cuts. No sounds added. Studio voice. No zooms, no title cards, no music.
-  youtube   Balanced cuts. Standard voice. Title cards for each topic, quiet background music.
-            Sound effects only where you ask for them.
-  social    Social media style: tight, quick cuts, a whoosh at most jump cuts, studio voice,
-            quick gliding zooms at the cuts, title cards and music. For TikTok, Shorts and Reels.
-  story     Calm storytelling: natural cuts, warm theater voice, a slow push-in on the picture,
-            soft music. For stories, documentaries and tutorials.
+  podcast     Natural, minimal cuts. No sounds added. Studio voice. No zooms, no title cards, no music.
+  youtube     Balanced cuts. Standard voice. Title cards for each topic, quiet background music.
+              Sound effects only where you ask for them.
+  commentary  YouTube commentary: snappy balanced cuts, a whoosh at the biggest cuts, studio voice,
+              punch-ins at the cuts, sound effects at the jokes, title cards and quiet music.
+  social      Social media style: tight, quick cuts, a whoosh at most jump cuts, studio voice,
+              quick gliding zooms at the cuts, title cards and music. For TikTok, Shorts and Reels.
+  vlog        Minimal clean-up: the words are left alone, but breaths, coughs and throat clearing are
+              cut quickly and only long pauses are shortened. Standard voice, cards and music.
+  gameplay    Only coughs and throat clearing are cut; pauses are kept because the game keeps going.
+              No noise remover (it would treat the game sound as noise), cards, no extra music.
+  music       A music recording: never cut. Silence trimmed at the ends, fades, loudness.
+  story       Calm storytelling: natural cuts, warm theater voice, a slow push-in on the picture,
+              soft music. For stories, documentaries and tutorials.
 
 Each part can still be changed on its own afterwards ("snappier", "no music", "turn off the zooms").
 The format is saved in video_format.json next to the tools.
@@ -41,14 +48,38 @@ FORMATS = {
         "cleanup": "tight", "snap": 5, "sounds": "many",
         "voice": "studio", "zooms": "pop", "cards": True, "music": True, "sfx": True,
     },
+    "commentary": {
+        "label": "YouTube commentary (snappy balanced cuts, sound effects at jokes, cards, quiet music)",
+        "cleanup": "balanced", "snap": 4, "sounds": "few",
+        "voice": "studio", "zooms": "punch", "cards": True, "music": True, "sfx": True,
+    },
+    "vlog": {
+        "label": "Vlog (minimal clean-up, quick cuts on breaths and throat clearing)",
+        "cleanup": "light", "snap": 3, "sounds": "off",
+        "voice": "standard", "zooms": "off", "cards": True, "music": True, "sfx": "ask",
+    },
+    "gameplay": {
+        "label": "Gameplay (only coughs and throat clearing cut, game sound untouched)",
+        "cleanup": "gameplay", "snap": 3, "sounds": "off",
+        "voice": "off", "zooms": "off", "cards": True, "music": False, "sfx": "ask",
+    },
+    "music": {
+        "label": "Music recording (no cuts at all; trimmed ends, fades and loudness only)",
+        "cleanup": None, "snap": None, "sounds": None,
+        "voice": "off", "zooms": "off", "cards": False, "music": False, "sfx": False,
+    },
     "story": {
         "label": "Story (calm, warm, slow push-ins)",
         "cleanup": "natural", "snap": 1, "sounds": "off",
         "voice": "open theater", "zooms": "push", "cards": True, "music": True, "sfx": "ask",
     },
 }
-ALIASES = {"tiktok": "social", "shorts": "social", "reels": "social", "social media": "social", "instagram": "social",
-           "standard": "youtube", "vlog": "youtube", "interview": "podcast", "talk": "podcast",
+ALIASES = {"blog": "vlog", "vlogs": "vlog", "video blog": "vlog", "daily vlog": "vlog",
+           "gaming": "gameplay", "game": "gameplay", "lets play": "gameplay", "let's play": "gameplay", "stream": "gameplay",
+           "song": "music", "music recording": "music", "cover": "music", "singing": "music", "band": "music",
+           "youtube commentary": "commentary", "reaction": "commentary", "review": "commentary", "rant": "commentary",
+           "tiktok": "social", "shorts": "social", "reels": "social", "social media": "social", "instagram": "social",
+           "standard": "youtube", "interview": "podcast", "talk": "podcast",
            "documentary": "story", "tutorial": "story", "cinematic": "story"}
 
 
@@ -62,8 +93,19 @@ def current():
 
 def plan(name):
     f = FORMATS[name]
-    steps = [f"Clean-up: {f['cleanup']} mode, snappiness {f['snap']}, sounds at cuts {f['sounds']}  (start-cleanup skill)",
-             f"Voice sound: {f['voice']}  (voice-sound skill: voice_sound.py {f['voice']})"]
+    if f["cleanup"]:
+        steps = [f"Clean-up: {f['cleanup']} mode, snappiness {f['snap']}, sounds at cuts {f['sounds']}  (start-cleanup skill)"]
+    else:
+        steps = ["No clean-up and no cuts: music is never cut. Only trim silence before the first note and after "
+                 "the last one, with a short fade in and a 2-3 s fade out"]
+    if name == "gameplay":
+        steps.append("Voice sound: none by default, because the noise remover would also treat game sound as noise. "
+                     "If the voice is on its own track (for example OBS with separate tracks), offer voice_sound.py standard on that track")
+    elif name == "music":
+        steps.append("No noise remover or voice tone: they would change the music. Loudness: about -14 LUFS, "
+                     "true peak below -1 dB (a limiter on the master if needed)")
+    else:
+        steps.append(f"Voice sound: {f['voice']}  (voice-sound skill: voice_sound.py {f['voice']})")
     if f["zooms"] != "off":
         steps.append(f"Zooms: {f['zooms']} after the clean-up  (zooms.py {f['zooms']})")
     steps.append("Title cards for each topic  (title-cards skill)" if f["cards"] else "No title cards unless asked")
@@ -77,6 +119,8 @@ def plan(name):
 
 def main():
     args = sys.argv[1:]
+    if args and args[0] == "--plan":
+        args = ["--plan"]
     if not args or args == ["--plan"]:
         name = current()
         if not args:
@@ -93,12 +137,13 @@ def main():
     key = " ".join(args).lower().strip()
     name = ALIASES.get(key, key)
     if name not in FORMATS:
-        sys.exit("Choose podcast, youtube, social or story.")
+        sys.exit("Choose " + ", ".join(FORMATS) + ".")
     f = FORMATS[name]
     json.dump({"format": name}, open(FILE, "w", encoding="utf-8"))
-    modes.save(f["cleanup"], f["snap"], f["sounds"])
     print(f"Video format: {f['label']}.")
-    print(modes.describe())
+    if f["cleanup"]:
+        modes.save(f["cleanup"], f["snap"], f["sounds"])
+        print(modes.describe())
     print("Steps:")
     for s in plan(name):
         print("- " + s)

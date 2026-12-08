@@ -1,6 +1,6 @@
 ---
 name: start-cleanup
-description: Clean up the video project open in REAPER in one of three modes - tight (aggressive, super tight cuts), balanced (a nice easy cut of silences, ums, hmms and throat clearing) or natural (few cuts) - with a snappiness from 1 to 5 and optional automatic whooshes at jump cuts. Removes fillers, repeated words, pauses, breaths, coughs and throat clearing as the mode says, sets the voice chain and loudness, then makes YouTube subtitles (SRT). Use when the user says "start cleanup", "clean up the video", "clean up this clip", asks for tight, balanced or natural cuts, snappier or calmer cuts, or sounds at the cuts.
+description: Clean up the video project open in REAPER in one of five modes - tight (aggressive, super tight cuts), balanced (a nice easy cut of silences, ums, hmms and throat clearing), natural (few cuts), light (vlogs: words left alone, quick cuts on breaths and throat clearing) or gameplay (only coughs and throat clearing, pauses kept) - with a snappiness from 1 to 5 and optional automatic whooshes at jump cuts. Removes fillers, repeated words, pauses, breaths, coughs and throat clearing as the mode says, sets the voice chain and loudness, then makes YouTube subtitles (SRT). Use when the user says "start cleanup", "clean up the video", "clean up this clip", asks for tight, balanced, natural, light or gameplay cuts, snappier or calmer cuts, or sounds at the cuts.
 ---
 
 # Start cleanup
@@ -17,10 +17,13 @@ The mode is saved in TOOLS\cleanup_mode.json and used by every step until change
 - **Tight**: aggressive, super tight cuts. Every um, uh, hmm, stutter, repeated word, breath, cough and throat clear goes; pauses cut to 0.08 s. TikTok and Shorts style.
 - **Balanced**: a nice easy cut. Ums, uhs, hmms, stutters, coughs, throat clearing and long silences go; breaths and short natural pauses stay (0.25 s). Most YouTube videos.
 - **Natural**: few cuts. Only long silences (over 1.2 s, cut to 0.6 s), coughs, throat clearing and obvious ums and uhs. Hmms, repeats and breaths stay. Stories, tutorials, calm videos.
+- **Light**: minimal clean-up for vlogs. The words are left alone (no ums, hmms or repeats cut), but breaths, coughs and throat clearing are cut quickly, and only pauses over 1.5 s are shortened.
+- **Gameplay**: only coughs and throat clearing are cut. Pauses are never shortened, because the game keeps going while the player is quiet. Remember every cut also cuts the game picture, so this mode cuts as little as possible.
+- A music recording is never cleaned up: the `music` format skips this skill.
 - **Snappiness 1 to 5** sets the pause left at every cut (1 = 0.6 s, 2 = 0.4 s, 3 = 0.25 s, 4 = 0.15 s, 5 = 0.08 s) and how short the fade at each join is. Each mode brings its usual snappiness; the user can change it ("make it snappier" = one step up).
 - **Sounds at cuts**: off, few (a quick whoosh at the biggest jump cuts, at most one every 20 s) or many (most jump cuts, one every 8 s at most). Never on top of another sound effect; one undo step; tagged so they can be removed together.
 - Set them with `python modes.py balanced --snap 4 --sounds few` (choosing a mode resets snappiness and sounds to that mode's usual ones unless given).
-- If no mode was ever chosen (no cleanup_mode.json) and memory has no preference, ask once before cleaning, as a short list of the three modes with one line each, plus "and do you want a whoosh at the big jump cuts?" Save the answer to memory as their default. Otherwise just say the mode in one line before starting ("Cleaning in tight mode, snappiness 4, no sounds").
+- If no mode was ever chosen (no cleanup_mode.json) and memory has no preference, ask once before cleaning, as a short list of the modes with one line each (or ask for the video format instead, see `edit-video`), plus "and do you want a whoosh at the big jump cuts?" Save the answer to memory as their default. Otherwise just say the mode in one line before starting ("Cleaning in tight mode, snappiness 4, no sounds").
 
 ## Steps
 

@@ -2,7 +2,7 @@
 
 Usage: python run_cleanup.py TRACK ITEM      (0-based track and item index)
        python run_cleanup.py selected        (whatever clip is selected)
-Add --mode tight|balanced|natural, --snap 1-5 or --sounds off|few|many to change the clean-up mode
+Add --mode tight|balanced|natural|light|gameplay, --snap 1-5 or --sounds off|few|many to change the clean-up mode
 first (it is saved and used from then on; see modes.py).
 
 Prints the summary when done. Exit code 0 on success.

@@ -330,12 +330,13 @@ def disfluencies(model, an):
     return find_hums(model, an) + find_gap_hums(model, an, words) + st
 
 
-def plan(an, quiet, breaths, fillers, keep):
+def plan(an, quiet, breaths, fillers, keep, min_pause=0.0):
+    """Pauses (with any breaths and fillers in them) longer than min_pause are cut down to `keep`."""
     gone = quiet | an.mask(breaths) | an.mask(fillers)
     cuts = []
     for i, j in cc.runs_of(gone, an.t, bridge=2):
         a, b = an.t[i], an.t[j]
-        if b - a <= keep + 0.08:
+        if b - a <= keep + 0.08 or b - a < min_pause:
             continue
         s = an.quiet_point(a + keep / 2, a + 0.03, a + keep / 2 + 0.03, span=0.03)
         e = an.quiet_point(b - keep / 2, b - keep / 2 - 0.03, b - 0.03, span=0.03)
@@ -353,6 +354,15 @@ def plan(an, quiet, breaths, fillers, keep):
         else:
             merged.append(c)
     return merged
+
+
+def pause_note(settings, keep):
+    m = settings.get("pass_pause_min", 0.0)
+    if m >= 60:
+        return "pauses left as they were"
+    if m > 0:
+        return f"pauses over {m:.1f} s tightened to {keep:.2f} s"
+    return f"pauses tightened to {keep:.2f} s"
 
 
 def apply(cuts, label):
@@ -501,7 +511,7 @@ def main():
             if settings["pass_breaths"] else []
         noises = find_noises(model, an, quiet) if settings["pass_noises"] else []
         log("noises: " + ", ".join(f"{a:.2f}-{b:.2f}" for a, b in noises))
-        planned = plan(an, quiet, breaths + noises, fillers, keep)
+        planned = plan(an, quiet, breaths + noises, fillers, keep, settings.get("pass_pause_min", 0.0))
         cuts = sorted([c for c in (cc.protect(an, a, b) for a, b in planned) if c] + dis)
         merged = []
         for a, b in cuts:
@@ -532,7 +542,7 @@ def main():
     sounds = "" if plan_only or hums_only else add_cut_sounds(timeline_joins(), settings) + ". "
     summary = (f"{settings['label']} mode, snappiness {settings['snap']} of 5. "
                f"Whole-video pass: {totals['breaths']} breaths, {totals['noises']} throat clears or coughs and {totals['fillers']} ums or uhs removed, pauses "
-               f"tightened to {keep:.2f} s; {totals['cuts']} cuts in {rnd} rounds removing {totals['seconds']:.1f} s. "
+               f"{pause_note(settings, keep)}; {totals['cuts']} cuts in {rnd} rounds removing {totals['seconds']:.1f} s. "
                f"Length {start_len:.1f} -> {start_len - totals['seconds']:.1f} s. {sounds}Took {time.time() - t0:.0f} s. "
                f"Undo: Ctrl+Z once per round" + (", and once for the whooshes." if "whooshes added" in sounds and not sounds.startswith("0 ") else "."))
     log(summary)

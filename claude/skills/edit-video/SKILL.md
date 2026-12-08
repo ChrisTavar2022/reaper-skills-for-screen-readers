@@ -1,6 +1,6 @@
 ---
 name: edit-video
-description: The whole workflow for editing a video (YouTube, podcast, social media or story format) in REAPER with a blind creator who uses a screen reader, and the order the other video skills run in. Use when the user wants to edit, finish, polish or work on a video in REAPER, asks "what's next" on a video, asks what Claude can do with their video, or picks a video format or style (podcast, YouTube, social media, TikTok, Shorts, story), or asks for zooms or punch-ins.
+description: The whole workflow for editing a video (YouTube, commentary, podcast, vlog, gameplay, music, social media or story format) in REAPER with a blind creator who uses a screen reader, and the order the other video skills run in. Use when the user wants to edit, finish, polish or work on a video in REAPER, asks "what's next" on a video, asks what Claude can do with their video, or picks a video format or style (podcast, YouTube, commentary, vlog, gameplay, music recording, social media, TikTok, Shorts, story), or asks for zooms or punch-ins.
 ---
 
 # Editing a video in REAPER with a screen reader user
@@ -41,6 +41,10 @@ If REAPER has no project open with the recording:
    - Podcast: natural, minimal cuts, no sounds added, studio voice.
    - YouTube: balanced cuts, title cards and background music.
    - Social media: quick tight cuts, whooshes at the cuts, zooms at the cuts, cards and music (TikTok, Shorts, Reels).
+   - YouTube commentary: snappy balanced cuts, a few whooshes, punch-ins, sound effects at jokes, cards and quiet music.
+   - Vlog: minimal clean-up, words left alone, quick cuts on breaths and throat clearing.
+   - Gameplay: only coughs and throat clearing cut, pauses kept, game sound untouched (no noise remover).
+   - Music recording: no cuts at all, just trimmed ends, fades and loudness.
    - Story: calm natural cuts, warm theater voice, slow push-in on the picture, soft music.
    Then run `python formats.py <format>`: it sets the clean-up mode and prints the steps for that format. Follow those steps in the order below. The user can still change any single part ("no music", "snappier").
 
