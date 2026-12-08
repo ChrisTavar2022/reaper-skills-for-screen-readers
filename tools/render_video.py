@@ -23,6 +23,10 @@ def probe(path):
                          errors="replace").stderr
     m = re.search(r"Video:.*?(\d{3,5})x(\d{3,5}).*?([\d.]+) fps", err)
     d = re.search(r"Duration: (\d+):(\d+):([\d.]+)", err)
+    # Phone videos are often stored sideways with a rotation flag; the picture is shown turned upright.
+    rot = re.search(r"rotation of (-?[\d.]+) degrees|rotate\s*:\s*(-?\d+)", err)
+    if m and rot and abs(round(float(rot[1] or rot[2]))) % 180 == 90:
+        m = [m[0], m[2], m[1], m[3]]
     return err, (int(m[1]), int(m[2]), float(m[3])) if m else None, \
         (int(d[1]) * 3600 + int(d[2]) * 60 + float(d[3])) if d else None
 
@@ -70,7 +74,8 @@ def main():
                     w, h, fps = w or v[0], h or v[1], fps or v[2]
                     break
     w, h, fps = w or 1920, h or 1080, fps or 30.0
-    vk = vk or (8000 if h <= 720 else 12000 if h <= 1080 else 35000)
+    short = min(w, h)  # 1080 for both 1920x1080 and a vertical 1080x1920
+    vk = vk or (8000 if short <= 720 else 12000 if short <= 1080 else 35000)
     target = os.path.join(out_dir, name + ".mp4")
     if os.path.exists(target):
         sys.exit(f"{target} already exists. Move or rename it first (nothing was rendered).")

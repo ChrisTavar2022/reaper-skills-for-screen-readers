@@ -18,6 +18,10 @@ Read the `edit-video` skill first. TOOLS = `%LOCALAPPDATA%\clip-cleanup`. Only d
 5. **Check the file**: pull 3 to 5 frames with ffmpeg (`paths.ffmpeg()`, `-ss TIME -i file -frames:v 1 out.png`), including one with a title card and the very end (should be black after a fade). Look at them if you can see images. Save the project again (render settings are stored in it).
 6. **Report**: the path, length, size, resolution, loudness, and that the SRT is beside it for YouTube Studio (Subtitles, Upload file, With timing).
 
+## Size
+
+The video comes out the same size and shape as the recording. A vertical phone video (including one stored sideways and shown upright) renders vertical, 1080x1920, ready for Shorts, TikTok and Reels. To force a size: `--width 1080 --height 1920`. A widescreen recording rendered vertical would get black bars above and below: say so and ask before doing it.
+
 ## Deleting the project afterwards
 
 - "Delete the project from REAPER" can mean only closing it, or also deleting files. Ask with clear choices and list what each one deletes: the .rpp, its backups (`Backups\<name>-*.rpp-bak`), copies in the project's Media folder, and optionally the raw recordings. Deleted files cannot be recovered; the rendered video and SRT stay.

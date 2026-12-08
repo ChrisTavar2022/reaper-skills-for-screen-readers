@@ -66,7 +66,7 @@ After each step, say in one line what changed and what comes next, for example: 
 
 - Never move items while walking a track by index: REAPER re-sorts and items move twice. Collect them first, then move.
 - `AddRemoveReaScript(..., commit=true)` rewrites reaper-kb.ini and drops hand-added keys; edit reaper-kb.ini only while REAPER is closed.
-- Zooms are video processor items on a "Zooms" track just above the video, so cards and the fade are not zoomed. On a phone video stored sideways (portrait shown upright), the zoomed picture comes out a little wider than it should: check a frame with `video_frame.py` and tell the user, or leave zooms off for that video.
+- Zooms are video processor items on a "Zooms" track just above the video, so cards and the fade are not zoomed. They zoom the whole frame: a tall picture with black bars at the sides grows into the bars as it zooms, which is correct.
 - Item fades fade only the sound. Picture fades and cards are video processor items (`video_fx.py`).
 - A modal dialog blocks the MCP bridge; `save_project` may report a timeout while the save works (check the .rpp time).
 - In Bash heredocs on Windows, backslashes inside Python strings can be mangled: write scripts with the file Write tool instead.
