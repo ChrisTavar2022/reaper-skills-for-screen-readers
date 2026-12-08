@@ -17,8 +17,8 @@ You don't need to install Python yourself. The installer installs uv with winget
 ## 2. Get this kit
 
 Either:
-- With git: in a terminal, type `git clone` followed by this repository's address, then press Enter.
-- Without git: on the repository page on GitHub, choose Code, then Download ZIP, and extract it, for example into Documents.
+- With git: in a terminal, type `git clone https://github.com/ChrisTavar2022/reaper-skills-for-screen-readers` and press Enter.
+- Without git: go to github.com/ChrisTavar2022/reaper-skills-for-screen-readers, choose Code, then Download ZIP, and extract it, for example into Documents.
 
 ## 3. Run the installer
 
