@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# made while the tools run
+jobs/
+settings.json
+registered_scripts.json
+items.json
+*.bak
+*.log
+# media never belongs in the repository
+*.wav
+*.mp3
+*.mp4
+*.png
+*.rpp
+*.rpp-bak
+*.reapeaks

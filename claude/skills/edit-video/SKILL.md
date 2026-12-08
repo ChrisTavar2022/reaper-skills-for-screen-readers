@@ -1,0 +1,60 @@
+---
+name: edit-video
+description: The whole workflow for editing a YouTube video in REAPER with a blind creator who uses a screen reader, and the order the other video skills run in. Use when the user wants to edit, finish, polish or work on a video in REAPER, asks "what's next" on a video, or asks what Claude can do with their video.
+---
+
+# Editing a video in REAPER with a screen reader user
+
+The user is blind and uses a screen reader (NVDA or JAWS) with OSARA in REAPER. They hear everything; they cannot see the timeline, the video or colours.
+
+## How to talk
+
+- Short plain sentences and lists. Never use tables. Say times as m:ss (for example 3:32).
+- Say what you are about to do in one line before long steps, and give a one-line progress note during waits.
+- Never save, render, delete or overwrite without the user asking in this conversation. Before deleting files, list exactly what goes and ask, because it cannot be undone.
+- Report what you checked and how (listened in a window, measured, looked at a frame). If something was not checked, say so.
+
+## Tools
+
+- TOOLS = `%LOCALAPPDATA%\clip-cleanup`. Run Python there: `.venv\Scripts\python.exe tool.py`. Every tool prints its usage with no arguments.
+- MEDIA = `Documents\REAPER` (print it: `python -c "import paths; print(paths.DOCS)"` in TOOLS). It holds `Sound Effects`, `Music` and `Subtitles`.
+- REAPER is driven through the `reaper` MCP server (start with `mcp__reaper__get_project_summary`) and by running Lua in the open REAPER: `paths.run_lua(code)` in Python, or `reaper.exe -nonewinst file.lua`.
+- If REAPER does not answer, a dialog is open (message box, script error, the evaluation reminder, the render window): ask the user to close it. If tools or keys seem missing, use the `setup-video-tools` skill (`check_setup.py`).
+
+## The first time with a new user
+
+Check memory for their preferences. If none, ask these once, in one short list, and save the answers as memory files:
+- Where finished videos go (a folder), and where raw recordings are kept.
+- Their style: fast-paced or relaxed pauses; sound effects yes or no; title cards yes or no; background music yes or no.
+- Anything about their channel to keep in mind (for example kids' content, so no crude meme sounds).
+Then use the defaults in the starter memory file `video-style-preferences` for anything they did not answer.
+
+## Starting a new video
+
+If REAPER has no project open with the recording:
+1. Ask for the recording file (or find the newest video in their recordings folder and confirm it by name).
+2. Open a new project tab (action 40859), insert the file at 0:00 on a track named "Voice" (`mcp__reaper__insert_audio_file`, then name the track), and set the project frame rate and video size from the file if asked.
+3. Ask where to save the project, then save it (`mcp__reaper__save_project`) so later steps have a project folder.
+
+## The order (each step has its own skill)
+
+1. **Clean up** (`start-cleanup`): fillers, repeats, pauses, breaths, stutters, hmms, then the fast-paced pass, then subtitles. Every cut moves later clips, so this comes first.
+2. **Inserting a correction clip**, if any: split at true silence, shift every later item on every track by its length, clean it, then shift later sound effects left by what the clean-up removed. Run `check_tl.py` afterwards: the speech track must have no gaps or overlaps.
+3. **Subtitles again** if the edit changed (`make_subtitles.py`), because cards and sounds use its word times.
+4. **Sound effects** (`sound-effects`): quick whooshes at topic changes, fitting hits and jokes.
+5. **Title cards** (`title-cards`): a colored card per topic, with a sound in and a sound out.
+6. **Music** (`add-music`): background song under the whole video, silent slowed ending, fade to black. Music before cards is fine too, but always after the clean-up.
+7. **Final check**: master loudness about -14 LUFS, true peak below -1 dB (`mcp__reaper__measure_loudness`). If the peak is too high, find the loud spot by measuring halves of the timeline; turn down a single sound or the master slightly rather than adding a limiter.
+8. **Render** (`render-video`) only when asked.
+
+After each step, say in one line what changed and what comes next, for example: "Cleaned: 2 minutes 10 seconds removed. Next: subtitles, then sound effects. Shall I go on?" The user can also ask for several steps at once ("clean it up and add music"); then run them in this order without stopping.
+
+## Things that went wrong before (avoid them)
+
+- Never move items while walking a track by index: REAPER re-sorts and items move twice. Collect them first, then move.
+- `AddRemoveReaScript(..., commit=true)` rewrites reaper-kb.ini and drops hand-added keys; edit reaper-kb.ini only while REAPER is closed.
+- Item fades fade only the sound. Picture fades and cards are video processor items (`video_fx.py`).
+- A modal dialog blocks the MCP bridge; `save_project` may report a timeout while the save works (check the .rpp time).
+- In Bash heredocs on Windows, backslashes inside Python strings can be mangled: write scripts with the file Write tool instead.
+- Ctrl+= in some OSARA key maps stacks the play rate; fix with `set_play_rate 1.0`.
+- Closing the only project tab with action 40860 does nothing; use 40023 (New project) when the project has no unsaved changes.

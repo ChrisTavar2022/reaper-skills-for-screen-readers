@@ -1,0 +1,3 @@
+- [Screen reader user](screen-reader-user.md) — blind, edits in REAPER with OSARA; lists only, no tables, times as m:ss
+- [REAPER video tools](reaper-video-tools.md) — where the tools, skills, keys and media library live
+- [Video style preferences](video-style-preferences.md) — default pace, sounds, cards, music, ding outro

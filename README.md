@@ -1,0 +1,79 @@
+# REAPER skills for screen readers
+
+Tools, REAPER scripts, Claude Code skills and Claude memory files that let a blind creator edit YouTube videos in REAPER by talking to Claude, with a screen reader (NVDA or JAWS) and OSARA.
+
+Everything here was built and tested while editing a real 8-minute video, from the raw recording to the finished MP4.
+
+## Quick start
+
+1. Install REAPER, OSARA, SWS and Claude Code. If you are new to REAPER, the step by step guide is in the docs folder: "Setting up REAPER, OSARA and SWS".
+2. Download this kit, then press Enter on install.cmd. It finds your REAPER, including a portable copy, and sets up everything else, including the keys.
+3. Open REAPER, start Claude Code and say "let's edit a new video".
+
+The full steps are in INSTALL.md.
+
+## What you can ask Claude to do
+
+- "Start cleanup": removes um, uh, hmm, ah, repeated words, stutters, long pauses, breaths, coughs and throat clearing. It closes the gaps, makes the edit fast-paced (pauses of 0.15 seconds), sets the voice volume to YouTube's level and makes subtitles (SRT).
+- "Add a whoosh at every topic change" or "at 0:31.250 insert number 12": sound effects from a numbered library that you can browse on an accessible web page.
+- "Add title cards for each topic": colored cards that slide in at the bottom left with a whoosh in and out. The text has very high contrast for low-vision viewers, and the cards stay clear of your face.
+- "Add this song as background music": the song is timed to the video, sits quietly under your voice, stops when the video ends, and fades out as the picture fades to black.
+- "Get more sound effects" or "download more music for future videos": free, legal sources only, with credit lines ready to paste into the description.
+- "Save and render": an MP4 ready for YouTube, checked, put in your finished-videos folder with its subtitles.
+- "Check my setup" or "update the video tools": finds and fixes anything missing.
+
+## Keys added to REAPER (iMovie style)
+
+- Space: play from the cursor, or stop and leave the cursor where it stopped.
+- Left and Right arrows: move the cursor 0.05 seconds and hear a short preview. Hold to scrub forward, or backward with real reverse sound (needs SWS; js_ReaScriptAPI makes holding smoother).
+- Left bracket and right bracket: mark the start and the end of a section. Both are spoken.
+- Shift+Space: play the marked section.
+- Alt+Delete: hear what the cut would sound like, 1.5 seconds before and after, without the section.
+- Delete: remove the marked section on all tracks and close the gap.
+- Alt+Shift+Space: stop and move the cursor to where playback stopped.
+- Ctrl+Alt+Shift+J: copy the cursor time (like 3:32.250) to the clipboard, to paste into a message to Claude.
+
+To go back to REAPER's and OSARA's standard keys, press Enter on "Turn custom keys off.cmd" in the kit folder. "Turn custom keys on.cmd" brings the kit's keys back. Both ask you to close REAPER and then reopen it. You can also ask Claude: "turn my custom keys off". The shortcuts these keys replaced are restored exactly.
+
+## What is in this folder
+
+- README.md: this file.
+- INSTALL.md: step by step setup.
+- install.cmd: press Enter on it to install or update.
+- Turn custom keys off.cmd and Turn custom keys on.cmd: switch between the kit's keys and REAPER's standard keys.
+- docs: Setting up REAPER, OSARA and SWS (for anyone new to REAPER).
+- CLAUDE.md: tells Claude Code how to help when it's opened in this folder.
+- setup: install.ps1 (the installer), register_scripts.lua and bind_keys.py (the keys), requirements.txt.
+- tools: the Python and Lua tools Claude runs. Each one explains itself when run with no arguments. check_setup.py lists anything missing.
+- reaper-scripts: the REAPER actions (Clean up selected clip, Copy cursor position, Stop and move cursor here, and the iMovie style folder).
+- claude\skills: Claude Code skills:
+  - edit-video: the workflow and rules.
+  - start-cleanup, sound-effects, title-cards, add-music and render-video: one for each step.
+  - setup-video-tools: install, update and repair.
+- claude\memory: starter memory files, so Claude knows from the first conversation that you use a screen reader, where the tools are, and the default video style.
+
+## How a video goes, start to finish
+
+1. Record. Open REAPER and tell Claude "let's edit a new video". Claude opens the recording and cleans it up.
+2. Listen with Space and the arrows. Tell Claude about anything to fix by time (Ctrl+Alt+Shift+J copies the time).
+3. Ask for sound effects, title cards and music.
+4. Ask Claude to check the loudness, then say "save and render".
+
+## Good to know
+
+- Claude never saves, renders or deletes unless you ask.
+- Every change is one undo step, so Ctrl+Z works.
+- Visual work (cards, fades) is checked by Claude looking at captured frames of the video. Claude tells you what it checked.
+- Commercial songs (trending TikTok or Instagram hits) are not included. Giving credit does not make them legal to use, and YouTube's Content ID would claim or mute your video.
+
+## Troubleshooting
+
+- Not sure what's wrong: ask Claude to "check my setup". It lists anything missing and how to fix it.
+- Claude says REAPER did not answer: a window is open in REAPER, such as a message, a script error, the evaluation reminder or the render window. Close it with Escape, then ask Claude to try again.
+- The arrow keys or Space do the old thing: run install.cmd again. It only rebinds the keys that are missing.
+- The clean-up is slow: without an NVIDIA graphics card, speech recognition runs on the processor and takes several times longer. It still works.
+- Playback suddenly runs fast: some OSARA key maps use Ctrl+= for fast forward, which keeps stacking. Ask Claude to set the play rate back to 1.
+
+## License
+
+MIT, see LICENSE. The sound effects and music the tools download keep their own licenses, which are listed in each library's credits files.
