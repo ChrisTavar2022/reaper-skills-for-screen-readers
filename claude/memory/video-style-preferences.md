@@ -7,7 +7,7 @@ metadata:
 
 Defaults that a blind creator chose and liked on a finished video. Use them unless this user says otherwise, and update this file when they do.
 
-- Fast-paced (TikTok-style) edit: fillers, stutters, hmms, breaths and coughs cut, pauses shortened to 0.15 s. Breaths are cut, not turned down.
+- Clean-up: tight mode at snappiness 4 (fillers, stutters, hmms, breaths and coughs cut, pauses shortened to 0.15 s), no automatic whooshes at cuts. Breaths are cut, not turned down. Modes: tight, balanced, natural (`modes.py`).
 - Sound effects: a quick random whoosh at every topic change, fun hits at jokes, never two sounds at once.
 - Title cards: one per topic, each its own color, 7:1 contrast text, lower left, clear of the face, with a whoosh in and a softer whoosh out.
 - Music: an instrumental about 19 dB under the voice, cut exactly at the end of the video, fading out with the picture.

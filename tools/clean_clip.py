@@ -13,6 +13,9 @@ import glob, json, os, re, site, subprocess, sys, time, traceback
 
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import modes  # noqa: E402
+
 SR = 16000
 FILLERS = {"um", "umm", "uh", "uhh", "er", "erm", "uhm", "hmm", "hm", "mm", "mmm", "ah", "ahh",
            "eh", "ehm", "uhhuh", "mhm"}
@@ -20,7 +23,10 @@ EMPHASIS = {"very", "really", "so", "no", "yes", "yeah", "go", "bye", "ha", "hah
             "many", "far", "too", "now", "come", "please", "okay", "ok"}
 HALLUCINATIONS = {"", "thankyou", "thanks", "thanksforwatching", "you", "bye", "hmm", "ah", "oh", "uh",
                   "hey", "yeah", "okay"}
-MAX_PAUSE, KEEP_PAUSE = 0.8, 0.4
+MODE = modes.current()  # tight, balanced or natural, and the snappiness (python modes.py)
+MAX_PAUSE, KEEP_PAUSE = MODE["max_pause"], MODE["keep_pause"]
+UM_UH = {"um", "umm", "uh", "uhh", "er", "erm", "uhm"}
+CUT_WORDS = UM_UH if MODE.get("only_um_uh") else FILLERS  # natural mode keeps hmms and ahs
 # The voice chain was tuned on a clip measuring -25.7 LUFS, giving -14.3 LUFS out.
 CHAIN_INPUT_LUFS = -25.4
 
@@ -142,10 +148,10 @@ def plan(model, an, words, status):
 
     # 1. Filler words Whisper wrote down, with the dead air around them.
     i = 0
-    while i < n:
-        if norm(W[i]["word"]) in FILLERS:
+    while i < n and MODE["fillers"]:
+        if norm(W[i]["word"]) in CUT_WORDS:
             j = i
-            while j + 1 < n and norm(W[j + 1]["word"]) in FILLERS:
+            while j + 1 < n and norm(W[j + 1]["word"]) in CUT_WORDS:
                 j += 1
             prev_end = W[i - 1]["end"] if i > 0 else 0.0
             next_start = W[j + 1]["start"] if j + 1 < n else an.dur
@@ -172,7 +178,7 @@ def plan(model, an, words, status):
 
     # 3. Repeated words ("I I I can't" -> "I can't"): keep the last one.
     i = 0
-    while i < len(real) - 1:
+    while MODE["repeats"] and i < len(real) - 1:
         j = i
         while j + 1 < len(real) and norm(real[j + 1]["word"]) == norm(real[i]["word"]):
             j += 1
@@ -196,7 +202,7 @@ def plan(model, an, words, status):
                 cand.append((a, b))
     starts = np.array([w["start"] for w in real]) if real else np.array([0.0])
     ends = np.array([w["end"] for w in real]) if real else np.array([0.0])
-    for a, b in sorted(cand):
+    for a, b in (sorted(cand) if MODE["hidden_fillers"] else []):
         text, _ = snippet_text(model, an.audio, a - 0.12, b + 0.12, prompt="Hmm. Ahh. Uh. Um. Mm. Erm. Ah.")
         toks = [norm(x) for x in text.split() if norm(x)]
         if not toks or not all(x in FILLERS for x in toks):
@@ -215,7 +221,7 @@ def plan(model, an, words, status):
     done = an.mask([(s, e) for s, e, _ in cuts], 0.02)
     quiet = an.rms_db < an.floor + 6
     flags = (~done) & (~quiet) & (an.rms_db < an.speech - 6) & (an.voiced < 0.45)
-    for i, j in runs_of(flags, an.t, bridge=2):
+    for i, j in (runs_of(flags, an.t, bridge=2) if MODE["breaths"] else []):
         a, b = an.t[i], an.t[j]
         if not (0.12 <= b - a <= 1.2):
             continue
@@ -300,7 +306,7 @@ def main():
         gain = 0.0 if lufs is None else max(-20.0, min(20.0, CHAIN_INPUT_LUFS - lufs))
         names = [("filler", "filler words"), ("repeat", "repeated words"), ("breath", "breaths"), ("pause", "long pauses")]
         parts = [f"{counts[k]} {label}" for k, label in names if counts.get(k)]
-        summary = (f"Removed {', '.join(parts) if parts else 'nothing'}: {removed:.1f} seconds in {len(cuts)} cuts. "
+        summary = (f"{MODE['label']} mode. Removed {', '.join(parts) if parts else 'nothing'}: {removed:.1f} seconds in {len(cuts)} cuts. "
                    f"Clip was {'unknown' if lufs is None else f'{lufs:.1f}'} LUFS, volume changed by {gain:+.1f} dB. "
                    f"Took {time.time() - t0:.0f} seconds.")
         with open(os.path.join(work, "cuts.json"), "w", encoding="utf-8") as f:

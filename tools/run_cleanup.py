@@ -2,6 +2,8 @@
 
 Usage: python run_cleanup.py TRACK ITEM      (0-based track and item index)
        python run_cleanup.py selected        (whatever clip is selected)
+Add --mode tight|balanced|natural, --snap 1-5 or --sounds off|few|many to change the clean-up mode
+first (it is saved and used from then on; see modes.py).
 
 Prints the summary when done. Exit code 0 on success.
 """
@@ -16,6 +18,18 @@ JOBS = os.path.join(BASE, "jobs")
 
 
 def main():
+    import modes
+    argv = sys.argv
+    opts = {}
+    for flag in ("--mode", "--snap", "--sounds"):
+        if flag in argv:
+            k = argv.index(flag)
+            opts[flag[2:]] = argv[k + 1]
+            argv = argv[:k] + argv[k + 2:]
+    sys.argv = argv
+    if opts:
+        modes.save(opts.get("mode"), opts.get("snap"), opts.get("sounds"))
+    print(modes.describe(), flush=True)
     if len(sys.argv) == 3:
         track, item = int(sys.argv[1]), int(sys.argv[2])
         select = f"""

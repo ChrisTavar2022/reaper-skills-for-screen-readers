@@ -2,6 +2,10 @@
 
 Usage: python fast_pass.py [KEEP_GAP] [--plan-only]
 
+What it cuts, the pause it leaves (KEEP_GAP) and the fade at joins follow the clean-up mode
+(python modes.py: tight, balanced or natural, snappiness 1 to 5), and so do the automatic
+whooshes at the biggest jump cuts (sounds off, few or many).
+
 Rounds, applied in REAPER one undo step each, until nothing is left (at most 4):
   - breaths: unvoiced, quieter than speech, not bright hiss (an "s" in a word), and speech
     recognition hears nothing or only a stock phrase it invents for noise ("Thank you.")
@@ -22,6 +26,8 @@ import numpy as np
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 import clean_clip as cc  # noqa: E402
+import modes  # noqa: E402
+import paths  # noqa: E402
 import make_subtitles as ms  # noqa: E402
 
 SR = cc.SR
@@ -38,6 +44,7 @@ def log(msg):
         f.write(msg + "\n")
 
 
+FADE = 0.012  # fade at each join; set from the snappiness in main()
 AVOID = []  # (start, end) of items on other tracks (sound effects, music); cuts must not touch them
 
 
@@ -354,7 +361,7 @@ def apply(cuts, label):
     lua = f"""local cuts = {{
 {rows}
 }}
-local FADE = 0.012
+local FADE = {FADE:.3f}
 local before = reaper.GetProjectLength(0)
 local cur = reaper.GetCursorPosition()
 reaper.Undo_BeginBlock()
@@ -397,9 +404,64 @@ f:close()
     sys.exit("REAPER did not finish applying the cuts. A dialog may be open in REAPER.")
 
 
+def timeline_joins():
+    """Every jump cut in the edited video, from the clips on the speech track: (time, seconds removed).
+    Covers cuts from every step (clip clean-up, this pass, cuts made by hand)."""
+    data = ms.dump_items()
+    items = [i for i in data["items"] if not i["mute"] and os.path.exists(i["file"])]
+    if not items:
+        return []
+    track = ms.speech_track(items)
+    clips = sorted([i for i in items if i["track"] == track], key=lambda i: i["position"])
+    joins = []
+    for a, b in zip(clips, clips[1:]):
+        if os.path.normcase(a["file"]) != os.path.normcase(b["file"]):
+            continue
+        removed = b["offset"] - (a["offset"] + a["length"] * (a["rate"] or 1.0))
+        if removed > 0.05:
+            joins.append((b["position"], removed))
+    return joins
+
+
+def add_cut_sounds(joins, settings):
+    """A quick whoosh at the biggest jump cuts, spaced out, never on top of another sound."""
+    rule = modes.SOUNDS.get(settings["sounds"])
+    if not rule:
+        return "no automatic sounds"
+    import random
+    import add_sfx
+    idx_path = os.path.join(paths.SFX_DIR, "sound-index.json")
+    if not os.path.exists(idx_path):
+        return "no sound effects library yet, so no sounds were added"
+    idx = json.load(open(idx_path, encoding="utf-8"))
+    quick = [o["number"] for o in idx if o["folder"].lower() in ("quick transitions", "whooshes and transitions")
+             and 0.15 <= (o.get("seconds") or 9) <= 1.0]
+    if not quick:
+        return "no quick whooshes in the library, so no sounds were added"
+    chosen = []
+    for t, w in sorted(joins, key=lambda j: -j[1]):
+        if w < rule["min_cut"] or t < 1.0:
+            continue
+        if all(abs(t - c) >= rule["spacing"] for c in chosen):
+            chosen.append(t)
+    rnd = random.Random(len(chosen))
+    pairs, last = [], None
+    for t in sorted(chosen):
+        num = rnd.choice([q for q in quick if q != last] or quick)
+        last = num
+        pairs.append((max(0.0, t - 0.15), num, "jump cut"))
+    rows, skipped = add_sfx.plan(pairs)
+    if rows:
+        add_sfx.insert(rows, f"Whooshes at jump cuts ({len(rows)})", tag="cuts")
+    return f"{len(rows)} whooshes added at jump cuts" + (f", {len(skipped)} skipped to avoid other sounds" if skipped else "")
+
+
 def main():
+    settings = modes.current()
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    keep = float(args[0]) if args else 0.15
+    keep = float(args[0]) if args else settings["gap"]
+    global FADE
+    FADE = settings["fade"]
     plan_only = "--plan-only" in sys.argv
     hums_only = "--hums-only" in sys.argv
     os.makedirs(WORK, exist_ok=True)
@@ -419,8 +481,8 @@ def main():
         start_len = start_len or length
         an = cc.Analysis(audio)
         quiet = an.rms_db < an.floor + 6
-        fillers = find_fillers(model, an) if rnd == 1 and not hums_only else []
-        dis = disfluencies(model, an) if rnd == 1 and not hums_only else []
+        fillers = find_fillers(model, an) if rnd == 1 and not hums_only and settings["pass_fillers"] else []
+        dis = disfluencies(model, an) if rnd == 1 and not hums_only and settings["pass_hmms_and_stutters"] else []
         if hums_only:
             fillers, breaths, noises, quiet = (disfluencies(model, an) if rnd == 1 else []), [], [], np.zeros_like(quiet)
             cuts = []
@@ -435,8 +497,9 @@ def main():
             before, after = apply(cuts, f"Remove hmms, ums and stutters ({len(cuts)})")
             totals["fillers"] += len(cuts); totals["cuts"] += len(cuts); totals["seconds"] += before - after
             break
-        breaths = [b for b in find_breaths(model, an, quiet) if not loses_words(model, an.audio, b[0], b[1])]
-        noises = find_noises(model, an, quiet)
+        breaths = [b for b in find_breaths(model, an, quiet) if not loses_words(model, an.audio, b[0], b[1])] \
+            if settings["pass_breaths"] else []
+        noises = find_noises(model, an, quiet) if settings["pass_noises"] else []
         log("noises: " + ", ".join(f"{a:.2f}-{b:.2f}" for a, b in noises))
         planned = plan(an, quiet, breaths + noises, fillers, keep)
         cuts = sorted([c for c in (cc.protect(an, a, b) for a, b in planned) if c] + dis)
@@ -466,10 +529,12 @@ def main():
         totals["seconds"] += before - after
         if len(cuts) <= 2:
             break
-    summary = (f"Fast-paced pass: {totals['breaths']} breaths, {totals['noises']} throat clears or coughs and {totals['fillers']} ums or uhs removed, pauses "
+    sounds = "" if plan_only or hums_only else add_cut_sounds(timeline_joins(), settings) + ". "
+    summary = (f"{settings['label']} mode, snappiness {settings['snap']} of 5. "
+               f"Whole-video pass: {totals['breaths']} breaths, {totals['noises']} throat clears or coughs and {totals['fillers']} ums or uhs removed, pauses "
                f"tightened to {keep:.2f} s; {totals['cuts']} cuts in {rnd} rounds removing {totals['seconds']:.1f} s. "
-               f"Length {start_len:.1f} -> {start_len - totals['seconds']:.1f} s. Took {time.time() - t0:.0f} s. "
-               f"Undo: Ctrl+Z once per round.")
+               f"Length {start_len:.1f} -> {start_len - totals['seconds']:.1f} s. {sounds}Took {time.time() - t0:.0f} s. "
+               f"Undo: Ctrl+Z once per round" + (", and once for the whooshes." if "whooshes added" in sounds and not sounds.startswith("0 ") else "."))
     log(summary)
     open(os.path.join(WORK, "summary.txt"), "w", encoding="utf-8").write(summary + "\n")
 

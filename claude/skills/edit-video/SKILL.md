@@ -58,3 +58,4 @@ After each step, say in one line what changed and what comes next, for example: 
 - In Bash heredocs on Windows, backslashes inside Python strings can be mangled: write scripts with the file Write tool instead.
 - Ctrl+= in some OSARA key maps stacks the play rate; fix with `set_play_rate 1.0`.
 - Closing the only project tab with action 40860 does nothing; use 40023 (New project) when the project has no unsaved changes.
+- `Main_SaveProjectEx` saves a copy but leaves the tab unsaved, so closing it asks "Save unsaved project?" and blocks everything. To close a test tab silently: save a copy, `Main_openProject("noprompt:" .. copy)` in that tab, then 40860.

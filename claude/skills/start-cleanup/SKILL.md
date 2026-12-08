@@ -1,6 +1,6 @@
 ---
 name: start-cleanup
-description: Clean up the video project open in REAPER. Removes filler words (um, uh, hmm, ah), repeated words, long pauses and breaths from every clip not yet cleaned, sets the voice chain and loudness, runs a fast-paced pass over the whole timeline (leftover breaths, ums, throat clearing and coughs, pauses tightened to 0.15 s), then makes YouTube subtitles (SRT). Use when the user says "start cleanup", "start clean up", "start cleaning", "clean up the video", "clean up this clip" or similar while working on a video in REAPER.
+description: Clean up the video project open in REAPER in one of three modes - tight (aggressive, super tight cuts), balanced (a nice easy cut of silences, ums, hmms and throat clearing) or natural (few cuts) - with a snappiness from 1 to 5 and optional automatic whooshes at jump cuts. Removes fillers, repeated words, pauses, breaths, coughs and throat clearing as the mode says, sets the voice chain and loudness, then makes YouTube subtitles (SRT). Use when the user says "start cleanup", "clean up the video", "clean up this clip", asks for tight, balanced or natural cuts, snappier or calmer cuts, or sounds at the cuts.
 ---
 
 # Start cleanup
@@ -8,6 +8,17 @@ description: Clean up the video project open in REAPER. Removes filler words (um
 The user is blind and uses a screen reader (NVDA or JAWS) with OSARA in REAPER. Reply in short plain sentences and lists; never use tables in chat. Do not save or render the project unless the user asks in this conversation.
 
 Tools live in `%LOCALAPPDATA%\clip-cleanup` (call it TOOLS). Run Python there with `.venv\Scripts\python.exe`. REAPER is controlled through the `reaper` MCP server and by running Lua in the open REAPER with `reaper.exe -nonewinst script.lua`.
+
+## Clean-up modes
+
+The mode is saved in TOOLS\cleanup_mode.json and used by every step until changed. `python modes.py` says the current one.
+- **Tight**: aggressive, super tight cuts. Every um, uh, hmm, stutter, repeated word, breath, cough and throat clear goes; pauses cut to 0.08 s. TikTok and Shorts style.
+- **Balanced**: a nice easy cut. Ums, uhs, hmms, stutters, coughs, throat clearing and long silences go; breaths and short natural pauses stay (0.25 s). Most YouTube videos.
+- **Natural**: few cuts. Only long silences (over 1.2 s, cut to 0.6 s), coughs, throat clearing and obvious ums and uhs. Hmms, repeats and breaths stay. Stories, tutorials, calm videos.
+- **Snappiness 1 to 5** sets the pause left at every cut (1 = 0.6 s, 2 = 0.4 s, 3 = 0.25 s, 4 = 0.15 s, 5 = 0.08 s) and how short the fade at each join is. Each mode brings its usual snappiness; the user can change it ("make it snappier" = one step up).
+- **Sounds at cuts**: off, few (a quick whoosh at the biggest jump cuts, at most one every 20 s) or many (most jump cuts, one every 8 s at most). Never on top of another sound effect; one undo step; tagged so they can be removed together.
+- Set them with `python modes.py balanced --snap 4 --sounds few` (choosing a mode resets snappiness and sounds to that mode's usual ones unless given).
+- If no mode was ever chosen (no cleanup_mode.json) and memory has no preference, ask once before cleaning, as a short list of the three modes with one line each, plus "and do you want a whoosh at the big jump cuts?" Save the answer to memory as their default. Otherwise just say the mode in one line before starting ("Cleaning in tight mode, snappiness 4, no sounds").
 
 ## Steps
 
@@ -21,9 +32,9 @@ Tools live in `%LOCALAPPDATA%\clip-cleanup` (call it TOOLS). Run Python there wi
    - Each run is one undo step in REAPER. It removes fillers, repeated words, long pauses and breaths, closes the gaps, moves later clips on that track left, adjusts volume and adds the voice chain if the track has no effects.
    - If it prints FAILED, report the reason plainly and stop.
 
-4. **Fast-paced pass (always).** The user makes fast, TikTok-style videos. After step 3 (and also when step 2 found nothing), run `python fast_pass.py` in TOOLS (timeout 20 minutes). It rebuilds the whole edited timeline and, in rounds until nothing is left, cuts leftover breaths, ums, uhs and hmms (only ones heard as fillers twice, also searched for with a hmm-listening pass that never touches sound effects), throat clearing and coughs, stutters (repeated words such as "I I" or "not not", and cut-off starts; the first copy goes only if the words around it stay the same apart from the repeat), hidden hmms (low hums between words that the transcript leaves out), and shortens every pause to 0.15 s. Every noise, breath or um cut is only made if the words heard around it stay the same without it, and every cut must leave word endings intact (it starts only after the previous word has died away and ends before the next begins). The user strongly dislikes hmms and stutters: always run this, and mention any stutters it had to keep. Timeout 40 minutes for long videos; `--hums-only` re-runs just the hmm and stutter step.
+4. **Whole-video pass (always; what it cuts follows the mode).** After step 3 (and also when step 2 found nothing), run `python fast_pass.py` in TOOLS (timeout 20 minutes). It rebuilds the whole edited timeline and, in rounds until nothing is left, cuts leftover breaths, ums, uhs and hmms (only ones heard as fillers twice, also searched for with a hmm-listening pass that never touches sound effects), throat clearing and coughs, stutters (repeated words such as "I I" or "not not", and cut-off starts; the first copy goes only if the words around it stay the same apart from the repeat), hidden hmms (low hums between words that the transcript leaves out), and shortens every pause to the mode's pause length (0.15 s at snappiness 4). In balanced mode breaths stay; in natural mode only coughs, throat clearing and pauses are touched. When sounds are on, it then adds whooshes at the biggest jump cuts and says how many. Every noise, breath or um cut is only made if the words heard around it stay the same without it, and every cut must leave word endings intact (it starts only after the previous word has died away and ends before the next begins). Many creators dislike hmms and stutters: always run this, and mention any stutters it had to keep. Timeout 40 minutes for long videos; `--hums-only` re-runs just the hmm and stutter step.
    - Afterwards compare the original and edited transcripts word by word (difflib on non-filler words) and listen to every dropped word in both versions; restore anything real that was lost before reporting. Each round is one undo step; it prints a summary (also in `jobs\fast_pass\summary.txt`).
-   - `python fast_pass.py 0.25` keeps longer pauses if the user wants a calmer pace; `--plan-only` reports without cutting.
+   - A calmer or snappier pace is a snappiness change (`python modes.py --snap 2`), not a new number by hand. `--plan-only` reports without cutting.
    - Cuts ripple every track, so run it before sound effects or music are placed. If the project already has items on other tracks, warn the user and ask before running.
    - Hissy, sharp breaths are left alone on purpose (they are hard to tell from an "s"); mention that the user can point out any by timestamp.
 
@@ -35,7 +46,7 @@ Tools live in `%LOCALAPPDATA%\clip-cleanup` (call it TOOLS). Run Python there wi
 
 ## Notes
 
-- Breaths are cut, not turned down: that is the user's preference.
+- Breaths are cut, not turned down, in tight mode; balanced and natural keep them.
 - Never clean sound effects or music (files under `<MEDIA>\Sound Effects` and `<MEDIA>\Music`, or tracks named Sound effects / Music); `find_uncleaned.py` already skips them.
 - Sound effects, music, title cards and rendering have their own skills (sound-effects, add-music, title-cards, render-video).
 - If a script reports "REAPER did not answer", a dialog is open in REAPER: ask the user to close it.

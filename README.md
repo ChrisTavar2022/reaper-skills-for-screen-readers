@@ -14,7 +14,11 @@ The full steps are in INSTALL.md.
 
 ## What you can ask Claude to do
 
-- "Start cleanup": removes um, uh, hmm, ah, repeated words, stutters, long pauses, breaths, coughs and throat clearing. It closes the gaps, makes the edit fast-paced (pauses of 0.15 seconds), sets the voice volume to YouTube's level and makes subtitles (SRT).
+- "Start cleanup": removes um, uh, hmm, ah, repeated words, stutters, long pauses, breaths, coughs and throat clearing. It closes the gaps, sets the voice volume to YouTube's level and makes subtitles (SRT). There are three modes:
+  - Tight: aggressive, super tight cuts, for TikTok and Shorts.
+  - Balanced: a nice easy cut of silences, ums, hmms and throat clearing. Breaths stay.
+  - Natural: few cuts, only long silences, coughs, throat clearing and obvious ums.
+  - Say how snappy you want the cuts, from 1 (relaxed) to 5 (super snappy), and whether you want a whoosh added at the big jump cuts automatically. For example: "clean it up balanced, snappiness 4, with a few whooshes".
 - "Add a whoosh at every topic change" or "at 0:31.250 insert number 12": sound effects from a numbered library that you can browse on an accessible web page.
 - "Add title cards for each topic": colored cards that slide in at the bottom left with a whoosh in and out. The text has very high contrast for low-vision viewers, and the cards stay clear of your face.
 - "Add this song as background music": the song is timed to the video, sits quietly under your voice, stops when the video ends, and fades out as the picture fades to black.
