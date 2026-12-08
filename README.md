@@ -33,6 +33,7 @@ The kit keeps itself up to date: before video work, Claude checks GitHub for a n
 - "Add title cards for each topic": colored cards that slide in at the bottom left with a whoosh in and out. The text has very high contrast for low-vision viewers, and the cards stay clear of your face.
 - "Add this song as background music": the song is timed to the video, sits quietly under your voice, stops when the video ends, and fades out as the picture fades to black.
 - "Get more sound effects" or "download more music for future videos": free, legal sources only, with credit lines ready to paste into the description.
+- iPhone videos: they play black in REAPER, so Claude makes a standard copy and uses it, keeping your cuts. The original is not changed.
 - "Slow that down" or "freeze on that moment": slow motion, freeze frames and slow-motion replays.
 - "Cut the part where I talk about the weather": edit by what you said. Claude reads the transcript with times, finds the words, tells you exactly what would go, and cuts cleanly between words.
 - "Check the picture": looks through the whole video for dark, washed-out or blurry stretches, a covered camera, or your face leaving the frame.

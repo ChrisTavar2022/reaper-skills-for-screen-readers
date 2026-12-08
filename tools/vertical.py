@@ -121,6 +121,15 @@ def main():
         if a == "--at":
             t, f = args[i + 1].split("=")
             changes.append((paths.parse_time(t), float(f)))
+    if mode in ("on", "split"):
+        import frames
+        vids = frames.video_items()
+        if vids:
+            w, h = frames.size_of(vids[0]["file"])
+            if h >= w:
+                print("This video is already vertical (taller than wide), so there is nothing to crop. "
+                      "It renders 1080x1920 as it is.")
+                return
     if "--follow" in args and mode == "on":
         focus, changes, found = follow_face()
         print(f"Face found in {found:.0%} of the video; "

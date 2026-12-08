@@ -153,6 +153,7 @@
     <tr><th scope="row">"Clean it up and add music"</th><td>Several steps in one go, in the right order.</td></tr>
     <tr><th scope="row">"At 3:32 there's a mistake, cut from 3:32.1 to 3:35"</th><td>A cut by time. Copy the time with <kbd>Ctrl+Alt+Shift+J</kbd> and paste it into your message.</td></tr>
     <tr><th scope="row">"Check the loudness"</th><td>Measures the whole video: aim for about -14 LUFS, with peaks below -1 dB.</td></tr>
+    <tr><th scope="row">"I recorded this on my iPhone"</th><td>Claude checks whether REAPER can show the video. iPhone HDR video plays black in REAPER, so Claude makes a standard copy (about a minute per 5 minutes of video) and uses it, keeping every cut. Your original file is not changed.</td></tr>
   </tbody>
 </table>
 
@@ -558,6 +559,7 @@
     <tr><th scope="row">add_music.py</th><td><code>add_music.py "song.mp3"</code></td><td>Background music, silent ending, fade to black</td></tr>
     <tr><th scope="row">render_video.py</th><td><code>render_video.py "Complete" --srt video.srt</code></td><td>MP4 for YouTube</td></tr>
     <tr><th scope="row">video_frame.py</th><td><code>video_frame.py 3:06 frame.png</code></td><td>A picture of the video at a time, for Claude to check</td></tr>
+    <tr><th scope="row">phone_video.py</th><td><code>phone_video.py fix</code></td><td>Makes standard copies of iPhone HDR videos, which REAPER shows black, and swaps the clips over</td></tr>
     <tr><th scope="row">speed.py</th><td><code>speed.py replay 1:20 1:25 --rate 0.5</code></td><td>Slow motion, freeze frames, slow-motion replays and speed-ups</td></tr>
     <tr><th scope="row">edit_by_words.py</th><td><code>edit_by_words.py video.words.json cut --from "anyway" --to "so yeah" --dry</code></td><td>Reads, searches and cuts by the words you said</td></tr>
     <tr><th scope="row">picture_check.py</th><td><code>picture_check.py</code></td><td>Looks through the whole video for dark, blurry, covered or empty-frame parts</td></tr>

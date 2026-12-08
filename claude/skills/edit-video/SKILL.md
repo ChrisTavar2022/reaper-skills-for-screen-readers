@@ -36,6 +36,7 @@ Then use the defaults in the starter memory file `video-style-preferences` for a
 If REAPER has no project open with the recording:
 1. Ask for the recording file (or find the newest video in their recordings folder and confirm it by name).
 2. Open a new project tab (action 40859), insert the file at 0:00 on a track named "Voice" (`mcp__reaper__insert_audio_file`, then name the track), and set the project frame rate and video size from the file if asked.
+   Then run `python phone_video.py`: iPhone videos (HEVC, 10-bit HDR) play black in REAPER and would render black. If it lists any, run `python phone_video.py fix` (about a minute per 5 minutes of video): it makes standard copies in the project's "Converted" folder and swaps the clips over, keeping every cut. Do this again for any phone clip added later. The originals are never changed.
 3. Ask where to save the project, then save it (`mcp__reaper__save_project`) so later steps have a project folder.
 4. Ask which **format** this video is, as a short list (skip if the user already said, or memory says they always use one):
    - Podcast: natural, minimal cuts, no sounds added, studio voice.
@@ -70,6 +71,7 @@ After each step, say in one line what changed and what comes next, for example: 
 - Never move items while walking a track by index: REAPER re-sorts and items move twice. Collect them first, then move.
 - `AddRemoveReaScript(..., commit=true)` rewrites reaper-kb.ini and drops hand-added keys; edit reaper-kb.ini only while REAPER is closed.
 - **Captions on the video** (`captions.py VIDEO.words.json --style pop` or `--style subtitle`, `--position`, `--color`, `--size`): always after the last cut and a fresh `make_subtitles.py`, because they use its word times. Run it again after any later cut. `captions.py off` removes them. Still upload the .srt to YouTube too.
+- A video that is already vertical (phone recordings) needs no crop: `vertical.py` says so and does nothing.
 - **Vertical 9:16** (`vertical.py on --follow` follows the face by itself, `vertical.py on --focus 0.5`, `--at 1:30=0.8` to reframe, `vertical.py split --cam x,y,w,h` for gameplay with a facecam, `vertical.py off`): look at frames with `video_frame.py` first to find where the face or facecam is (parts of the width and height, 0 to 1), and check a frame afterwards. Render then makes 1080x1920 by itself.
 - Track order from the top: Fade, Captions, Title cards, Zooms, Vertical, the video. The tools put each track in its place.
 - Zooms are video processor items on a "Zooms" track just above the video, so cards and the fade are not zoomed. They zoom the whole frame: a tall picture with black bars at the sides grows into the bars as it zooms, which is correct.
