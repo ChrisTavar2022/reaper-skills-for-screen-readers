@@ -18,6 +18,8 @@ The formats:
   gameplay    Only coughs and throat clearing are cut; pauses are kept because the game keeps going.
               No noise remover (it would treat the game sound as noise), cards, no extra music.
   music       A music recording: never cut. Silence trimmed at the ends, fades, loudness.
+  voiceover   You talk over footage (sports, jiu-jitsu, vlogs, tutorials): the footage is never cut, your
+              voice is recorded on a Voiceover track and cleaned on its own, the footage ducks under it.
   story       Calm storytelling: natural cuts, warm theater voice, a slow push-in on the picture,
               soft music. For stories, documentaries and tutorials.
 
@@ -68,6 +70,11 @@ FORMATS = {
         "cleanup": None, "snap": None, "sounds": None,
         "voice": "off", "zooms": "off", "cards": False, "music": False, "sfx": False,
     },
+    "voiceover": {
+        "label": "Voiceover (you talk over footage: sports, jiu-jitsu, vlogs, tutorials; the footage is never cut)",
+        "cleanup": None, "snap": None, "sounds": None,
+        "voice": "studio", "zooms": "off", "cards": True, "music": "ask", "sfx": "ask",
+    },
     "story": {
         "label": "Story (calm, warm, slow push-ins)",
         "cleanup": "natural", "snap": 1, "sounds": "off",
@@ -80,7 +87,10 @@ ALIASES = {"blog": "vlog", "vlogs": "vlog", "video blog": "vlog", "daily vlog": 
            "youtube commentary": "commentary", "reaction": "commentary", "review": "commentary", "rant": "commentary",
            "tiktok": "social", "shorts": "social", "reels": "social", "social media": "social", "instagram": "social",
            "standard": "youtube", "interview": "podcast", "talk": "podcast",
-           "documentary": "story", "tutorial": "story", "cinematic": "story"}
+           "documentary": "story", "tutorial": "story", "cinematic": "story",
+           "voice over": "voiceover", "voice-over": "voiceover", "narration": "voiceover", "narrate": "voiceover",
+           "breakdown": "voiceover", "jiu-jitsu": "voiceover", "jiu jitsu": "voiceover", "jujitsu": "voiceover",
+           "bjj": "voiceover", "sports": "voiceover", "sports breakdown": "voiceover", "talk over": "voiceover"}
 
 
 def current():
@@ -93,7 +103,13 @@ def current():
 
 def plan(name):
     f = FORMATS[name]
-    if f["cleanup"]:
+    if name == "voiceover":
+        steps = ["If the user wants the footage itself shortened (slow parts cut), do that with them first, "
+                 "before recording, because cutting later would cut the voice too",
+                 "Set up the Voiceover track under the footage, armed to record  (voiceover skill: voiceover.py setup)",
+                 "The user records, in as many pieces as they like (headphones on)",
+                 "Clean the voice only: ums, breaths and coughs become silence; the footage never moves  (voiceover.py clean)"]
+    elif f["cleanup"]:
         steps = [f"Clean-up: {f['cleanup']} mode, snappiness {f['snap']}, sounds at cuts {f['sounds']}  (start-cleanup skill)"]
     else:
         steps = ["No clean-up and no cuts: music is never cut. Trim the silence before the first note and after the "
@@ -106,19 +122,22 @@ def plan(name):
                      "true peak below -1 dB (a limiter on the master if needed)")
     else:
         steps.append(f"Voice sound: {f['voice']}  (voice-sound skill: voice_sound.py {f['voice']})")
+    if name == "voiceover":
+        steps.append("Turn the footage's own sound down while the user talks  (voiceover.py duck; --amount 8 to 20 dB)")
     if f["zooms"] != "off":
         steps.append(f"Zooms: {f['zooms']} after the clean-up  (zooms.py {f['zooms']})")
     steps.append("Title cards for each topic  (title-cards skill)" if f["cards"] else "No title cards unless asked")
     steps.append({True: "Sound effects at jokes and topic changes  (sound-effects skill)",
                   "ask": "Sound effects only where the user asks",
                   False: "No sound effects unless asked"}[f["sfx"]])
-    steps.append("Background music  (add-music skill)" if f["music"] else "No music unless asked")
+    steps.append({True: "Background music  (add-music skill)", "ask": "Ask whether they want quiet background music",
+                  False: "No music unless asked"}[f["music"]])
     if name == "social":
         steps.append("Captions on the video, the spoken word lit up, after the last cut and make_subtitles.py  "
                      "(captions.py VIDEO.words.json --style pop)")
         steps.append("If the recording is widescreen: make it vertical 9:16 (vertical.py on --focus where the face is; "
                      "for gameplay with a facecam, vertical.py split --cam x,y,w,h). Look at a frame first to choose")
-    elif name in ("commentary", "gameplay", "vlog"):
+    elif name in ("commentary", "gameplay", "vlog", "voiceover"):
         steps.append("Offer captions on the video (captions.py VIDEO.words.json --style subtitle, or pop), and a vertical "
                      "Shorts version (vertical.py) if they want one")
     steps.append("Final check and render  (render-video skill)")

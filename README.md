@@ -24,6 +24,7 @@ The kit keeps itself up to date: before video work, Claude checks GitHub for a n
   - Gameplay: only coughs and throat clearing. Pauses stay, because the game keeps going.
   - Say how snappy you want the cuts, from 1 (relaxed) to 5 (super snappy), and whether you want a whoosh added at the big jump cuts automatically. For example: "clean it up balanced, snappiness 4, with a few whooshes".
 - "This one's a podcast" or "social media style": the video format sets everything at once. Podcast is natural minimal cuts with no sounds. YouTube is balanced cuts with cards and music. Social media is quick cuts with whooshes and zooms at the cuts. Commentary is snappy with sound effects at the jokes. Vlog is a minimal clean-up with quick cuts on breaths and throat clearing. Gameplay only cuts coughs and keeps the game going. A music recording is never cut. Story is calm with a warm voice and a slow push-in.
+- "I want to do a voiceover on this footage": for sports or jiu-jitsu breakdowns, or talking over a vlog. Your voice goes on its own track, it's cleaned without ever cutting the footage, and the footage gets quieter while you talk.
 - "Put captions on the video": big captions with each word lighting up as you say it, TikTok style, or subtitle style on a dark box.
 - "Make it vertical for Shorts": crops a widescreen video to 9:16 around your face, or puts your gameplay facecam on top and the game below.
 - "Add punch-ins at the cuts": zooms that change the framing at each jump cut, or a slow push-in.
@@ -64,6 +65,7 @@ To go back to REAPER's and OSARA's standard keys, press Enter on "Turn custom ke
   - edit-video: the workflow and rules.
   - start-cleanup, sound-effects, title-cards, add-music and render-video: one for each step.
   - voice-sound: the noise remover and voice sound modes.
+  - voiceover: talking over footage.
   - setup-video-tools: install, update and repair.
 - claude\memory: starter memory files, so Claude knows from the first conversation that you use a screen reader, where the tools are, and the default video style.
 

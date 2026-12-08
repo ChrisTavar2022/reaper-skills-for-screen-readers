@@ -93,9 +93,16 @@ def stamp(x):
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
+VOICEOVER_NAMES = ("voiceover", "voice over", "voice-over", "narration")
+
+
 def speech_track(items):
-    """The speech track: the one with the most cleaned clip time, else the most clip time.
+    """The speech track: a track named Voiceover (or Narration) if it has clips; otherwise the one with the
+    most cleaned clip time, else the most clip time.
     Never a track named Music, Sound effects, Title cards or Fade, never files from the music or sound folders."""
+    vo = [i["track"] for i in items if i["track_name"].strip().lower() in VOICEOVER_NAMES]
+    if vo:
+        return vo[0]
     skip_dirs = tuple(os.path.normcase(d) for d in (paths.SFX_DIR, paths.MUSIC_DIR))
     cands = [i for i in items if i["track_name"].strip().lower() not in ("music", "sound effects", "title cards", "fade", "zooms", "captions", "vertical")
              and not os.path.normcase(i["file"]).startswith(skip_dirs)] or items

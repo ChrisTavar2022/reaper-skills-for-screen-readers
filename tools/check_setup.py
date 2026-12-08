@@ -106,7 +106,7 @@ def main():
     # Claude
     skills = os.path.join(os.environ["USERPROFILE"], ".claude", "skills")
     lost = [s for s in ("edit-video", "start-cleanup", "sound-effects", "title-cards", "add-music", "render-video",
-                        "setup-video-tools", "voice-sound") if not os.path.exists(os.path.join(skills, s, "SKILL.md"))]
+                        "setup-video-tools", "voice-sound", "voiceover") if not os.path.exists(os.path.join(skills, s, "SKILL.md"))]
     if lost:
         missing("Claude skills " + ", ".join(lost) + ": run setup\\install.ps1.")
     else:

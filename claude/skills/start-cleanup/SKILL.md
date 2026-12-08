@@ -20,6 +20,7 @@ The mode is saved in TOOLS\cleanup_mode.json and used by every step until change
 - **Light**: minimal clean-up for vlogs. The words are left alone (no ums, hmms or repeats cut), but breaths, coughs and throat clearing are cut quickly, and only pauses over 1.5 s are shortened.
 - **Gameplay**: only coughs and throat clearing are cut. Pauses are never shortened, because the game keeps going while the player is quiet. Remember every cut also cuts the game picture, so this mode cuts as little as possible.
 - A music recording is never cleaned up: the `music` format skips this skill.
+- Never run this in a voiceover project (a track named Voiceover, talking over footage): it cuts time on every track, so it would cut the footage. Use `voiceover.py clean` from the `voiceover` skill instead.
 - **Snappiness 1 to 5** sets the pause left at every cut (1 = 0.6 s, 2 = 0.4 s, 3 = 0.25 s, 4 = 0.15 s, 5 = 0.08 s) and how short the fade at each join is. Each mode brings its usual snappiness; the user can change it ("make it snappier" = one step up).
 - **Sounds at cuts**: off, few (a quick whoosh at the biggest jump cuts, at most one every 20 s) or many (most jump cuts, one every 8 s at most). Never on top of another sound effect; one undo step; tagged so they can be removed together.
 - Set them with `python modes.py balanced --snap 4 --sounds few` (choosing a mode resets snappiness and sounds to that mode's usual ones unless given).

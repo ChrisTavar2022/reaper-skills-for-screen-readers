@@ -1,6 +1,6 @@
 ---
 name: edit-video
-description: The whole workflow for editing a video (YouTube, commentary, podcast, vlog, gameplay, music, social media or story format) in REAPER with a blind creator who uses a screen reader, and the order the other video skills run in. Use when the user wants to edit, finish, polish or work on a video in REAPER, asks "what's next" on a video, asks what Claude can do with their video, or picks a video format or style (podcast, YouTube, commentary, vlog, gameplay, music recording, social media, TikTok, Shorts, story), or asks for zooms or punch-ins.
+description: The whole workflow for editing a video (YouTube, commentary, podcast, vlog, gameplay, music, voiceover, social media or story format) in REAPER with a blind creator who uses a screen reader, and the order the other video skills run in. Use when the user wants to edit, finish, polish or work on a video in REAPER, asks "what's next" on a video, asks what Claude can do with their video, or picks a video format or style (podcast, YouTube, commentary, vlog, gameplay, music recording, social media, TikTok, Shorts, story), or asks for zooms or punch-ins.
 ---
 
 # Editing a video in REAPER with a screen reader user
@@ -45,6 +45,7 @@ If REAPER has no project open with the recording:
    - Vlog: minimal clean-up, words left alone, quick cuts on breaths and throat clearing.
    - Gameplay: only coughs and throat clearing cut, pauses kept, game sound untouched (no noise remover).
    - Music recording: no cuts at all, just trimmed ends, fades and loudness.
+   - Voiceover: you talk over footage (sports, jiu-jitsu, vlogs, tutorials). The footage is never cut; your voice goes on its own track and the footage gets quieter while you talk. Use the `voiceover` skill.
    - Story: calm natural cuts, warm theater voice, slow push-in on the picture, soft music.
    Then run `python formats.py <format>`: it sets the clean-up mode and prints the steps for that format. Follow those steps in the order below. The user can still change any single part ("no music", "snappier").
 

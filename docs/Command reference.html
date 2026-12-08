@@ -54,6 +54,7 @@
         <li><a href="#say-sfx">Sound effects</a></li>
         <li><a href="#say-cards">Title cards</a></li>
         <li><a href="#say-music">Background music</a></li>
+        <li><a href="#say-voiceover">Voiceover: talking over footage</a></li>
         <li><a href="#say-songs">Music recordings</a></li>
         <li><a href="#say-check">Checking the picture</a></li>
         <li><a href="#say-prefs">Your preferences</a></li>
@@ -103,7 +104,7 @@
   <thead><tr><th scope="col">I want to...</th><th scope="col">Say</th><th scope="col">More in</th></tr></thead>
   <tbody>
     <tr><th scope="row">Start editing a new recording</th><td>"Let's edit a new video"</td><td><a href="#say-edit">Editing a video</a></td></tr>
-    <tr><th scope="row">Pick the style of the whole video</th><td>"This one's a podcast" (or YouTube, commentary, social media, vlog, gameplay, music recording, story)</td><td><a href="#say-format">Video format</a></td></tr>
+    <tr><th scope="row">Pick the style of the whole video</th><td>"This one's a podcast" (or YouTube, commentary, social media, vlog, gameplay, music recording, voiceover, story)</td><td><a href="#say-format">Video format</a></td></tr>
     <tr><th scope="row">Remove ums, pauses, breaths and coughs</th><td>"Start cleanup"</td><td><a href="#say-cleanup">Clean-up</a></td></tr>
     <tr><th scope="row">Choose how much gets cut</th><td>"Clean it up tight" (or balanced, natural, light, gameplay)</td><td><a href="#modes-cleanup">Clean-up modes</a></td></tr>
     <tr><th scope="row">Make the cuts faster or calmer</th><td>"Snappiness 4" or "make the cuts snappier"</td><td><a href="#modes-snap">Snappiness</a></td></tr>
@@ -116,6 +117,7 @@
     <tr><th scope="row">Hide jump cuts</th><td>"Add punch-ins at the cuts"</td><td><a href="#say-zooms">Zooms</a></td></tr>
     <tr><th scope="row">Make a Short, TikTok or Reel</th><td>"Make it vertical for Shorts"</td><td><a href="#say-captions">Vertical video</a></td></tr>
     <tr><th scope="row">Add background music</th><td>"Add this song as background music"</td><td><a href="#say-music">Background music</a></td></tr>
+    <tr><th scope="row">Talk over footage (sports, jiu-jitsu, a vlog)</th><td>"I want to do a voiceover"</td><td><a href="#say-voiceover">Voiceover</a></td></tr>
     <tr><th scope="row">Finish a song I recorded</th><td>"Trim and fade my song"</td><td><a href="#say-songs">Music recordings</a></td></tr>
     <tr><th scope="row">Know what is on screen</th><td>"What's on screen at 2:30?"</td><td><a href="#say-check">Checking the picture</a></td></tr>
     <tr><th scope="row">Make the finished MP4</th><td>"Save and render"</td><td><a href="#say-render">Render and finish</a></td></tr>
@@ -155,6 +157,7 @@
     <tr><th scope="row">"It's a vlog"</th><td>Minimal clean-up: your words are left alone, but breaths, coughs and throat clearing are cut quickly, and only pauses over 1.5 s are shortened.</td></tr>
     <tr><th scope="row">"This is gameplay"</th><td>Only coughs and throat clearing are cut. Pauses stay, because the game keeps going. No noise remover, because it would treat the game sound as noise.</td></tr>
     <tr><th scope="row">"It's a music recording"</th><td>Never cut. Silence trimmed at the start and end, fades, and loudness for YouTube.</td></tr>
+    <tr><th scope="row">"I'm talking over footage"</th><td>Voiceover: the footage stays as it is, your voice is recorded on its own track, cleaned without cutting the footage, and the footage gets quieter while you talk.</td></tr>
     <tr><th scope="row">"Make it a story"</th><td>Calm natural cuts, warm theater voice, a slow push-in on the picture and soft music.</td></tr>
     <tr><th scope="row">"Social media, but no music"</th><td>Any part of a format can be changed on its own.</td></tr>
   </tbody>
@@ -255,6 +258,23 @@
   </tbody>
 </table>
 
+<h3 id="say-voiceover">Voiceover: talking over footage</h3>
+<table>
+  <caption>Voiceover requests</caption>
+  <thead><tr><th scope="col">Say</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">"I want to do a voiceover on this jiu-jitsu footage"</th><td>Chooses the voiceover format. The footage is never cut; your voice goes on its own track.</td></tr>
+    <tr><th scope="row">"Cut the slow parts of the footage first"</th><td>Shortens the footage before you record, so your voice is never cut later.</td></tr>
+    <tr><th scope="row">"Set up the voiceover"</th><td>Adds a Voiceover track under the footage, ready to record from your microphone. Put the cursor where you want to start, press <kbd>Ctrl+R</kbd> to record, and stop with <kbd>Space</kbd>. Wear headphones.</td></tr>
+    <tr><th scope="row">"How much have I recorded?"</th><td>Says how many pieces and how many seconds of voice you have.</td></tr>
+    <tr><th scope="row">"Clean up my voiceover"</th><td>Ums, uhs, breaths, coughs and throat clearing become silence on your voice only. Nothing moves and the footage is never touched.</td></tr>
+    <tr><th scope="row">"Turn the footage down when I talk"</th><td>Ducking: the footage's own sound goes 12 dB down while you speak and comes back up in the gaps.</td></tr>
+    <tr><th scope="row">"Duck it more" / "less"</th><td>From 8 dB (gentle) to 20 dB (almost gone, good when the footage has its own talking).</td></tr>
+    <tr><th scope="row">"Take the ducking off"</th><td>The footage plays at its normal level again.</td></tr>
+  </tbody>
+</table>
+<p>After that, everything else works as usual: the noise remover, subtitles and captions all follow your voiceover.</p>
+
 <h3 id="say-songs">Music recordings</h3>
 <table>
   <caption>Requests for songs and music you recorded</caption>
@@ -318,7 +338,7 @@
 
 <h3 id="modes-format">Video formats</h3>
 <table>
-  <caption>The eight video formats and what each one sets</caption>
+  <caption>The nine video formats and what each one sets</caption>
   <thead><tr><th scope="col">Format</th><th scope="col">Cuts</th><th scope="col">Sounds at cuts</th><th scope="col">Voice</th><th scope="col">Zooms</th><th scope="col">Cards and music</th></tr></thead>
   <tbody>
     <tr><th scope="row">Podcast</th><td>Natural, snappiness 2</td><td>Off</td><td>Studio</td><td>Off</td><td>Neither</td></tr>
@@ -328,6 +348,7 @@
     <tr><th scope="row">Vlog</th><td>Light, snappiness 3</td><td>Off</td><td>Standard</td><td>Off</td><td>Both</td></tr>
     <tr><th scope="row">Gameplay</th><td>Gameplay (coughs and throat clearing only)</td><td>Off</td><td>None (game sound stays untouched)</td><td>Off</td><td>Cards, no music</td></tr>
     <tr><th scope="row">Music recording</th><td>None: never cut</td><td>Off</td><td>None</td><td>Off</td><td>Neither</td></tr>
+    <tr><th scope="row">Voiceover</th><td>None: the footage is never cut; your voice is cleaned on its own</td><td>Off</td><td>Studio</td><td>Off</td><td>Cards; music if you want it; the footage ducks under your voice</td></tr>
     <tr><th scope="row">Story</th><td>Natural, snappiness 1</td><td>Off</td><td>Open theater</td><td>Slow push-in</td><td>Both</td></tr>
   </tbody>
 </table>
@@ -441,6 +462,7 @@
     <tr><th scope="row">title-cards</th><td>Coloured cards on the video</td></tr>
     <tr><th scope="row">add-music</th><td>Background music and the music library</td></tr>
     <tr><th scope="row">render-video</th><td>Saving, rendering, finishing and deleting projects</td></tr>
+    <tr><th scope="row">voiceover</th><td>Talking over footage: recording, cleaning the voice without cutting the footage, ducking</td></tr>
     <tr><th scope="row">setup-video-tools</th><td>Installing, updating, checking and repairing, and the keys on or off</td></tr>
   </tbody>
 </table>
@@ -454,6 +476,7 @@
   <tbody>
     <tr><th scope="row">formats.py</th><td><code>formats.py social</code></td><td>Chooses the video format and lists its steps</td></tr>
     <tr><th scope="row">zooms.py</th><td><code>zooms.py pop --amount 1.2</code></td><td>Punch-ins, gliding zooms or slow push-ins at the cuts</td></tr>
+    <tr><th scope="row">voiceover.py</th><td><code>voiceover.py duck --amount 15</code></td><td>Voiceover track setup, voice-only clean-up and ducking</td></tr>
     <tr><th scope="row">captions.py</th><td><code>captions.py video.words.json --style pop</code></td><td>Captions on the picture with the spoken word lit up</td></tr>
     <tr><th scope="row">vertical.py</th><td><code>vertical.py split --cam 0.75,0.72,0.25,0.28</code></td><td>9:16 crop for Shorts, or the facecam-on-top gameplay layout</td></tr>
     <tr><th scope="row">modes.py</th><td><code>modes.py balanced --snap 4 --sounds few</code></td><td>Shows or changes the clean-up mode</td></tr>
